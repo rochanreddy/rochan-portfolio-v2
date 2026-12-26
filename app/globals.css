@@ -1,5 +1,5 @@
 :root {
-  --ink: #1c2023; --paper: #f1f1ee; --hero: #e1dfda; --hero-deep: #d0cec8; --hero-pale: #efeeea; --green: #a9b9ab; --lilac: #cbc8d3;
+  --ink: #1c2023; --paper: #f1f1ee; --hero: #e1dfda; --green: #a9b9ab; --lilac: #cbc8d3;
   --edge: max(clamp(1rem, 2.4vw, 2.5rem), env(safe-area-inset-left), env(safe-area-inset-right));
   /* How much the mobile address bar hides. Zero on desktop. */
   --chrome: calc(100lvh - 100svh);
@@ -40,22 +40,9 @@ h2 { font-size: clamp(3rem, 8.4vw, 9rem); }
 /* Hero: the team walks into one */
 .hero { background: var(--hero); --floor: radial-gradient(closest-side, rgb(28 32 35 / .26), transparent); --h: min(74svh, 39vw); --gap: 17.4vw; }
 .lineup, .solo { position: relative; height: 100lvh; min-height: 20rem; overflow: hidden; }
-/* Hero backdrop: a dotted canvas, giant braces and branches that merge into him */
+/* Two small code windows on a plain hero */
 .scene { position: sticky; top: 0; height: 100lvh; margin-bottom: -100lvh; overflow: hidden; pointer-events: none; }
 .scene > * { position: absolute; }
-.scene { background: radial-gradient(circle, var(--hero-deep) 1.6px, transparent 2px) 50% 0 / 34px 34px; }
-.branches { inset: 0; width: 100%; height: 100%; }
-.branches path { fill: none; stroke: var(--hero-pale); stroke-width: 7; stroke-dasharray: 1; } .branches circle { fill: var(--dot); stroke: var(--hero-pale); stroke-width: 6; }
-.branches g > g:nth-child(1) { --dot: #d08d7e; } .branches g > g:nth-child(2) { --dot: #1c2023; } .branches g > g:nth-child(3) { --dot: #d08d7e; }
-.brace { height: min(62svh, 46vw); top: 64%; translate: 0 -50%; } .brace path { fill: none; stroke: var(--hero-deep); stroke-width: 30; }
-.brace[data-side="left"] { left: -1vw; } .brace[data-side="right"] { right: -1vw; scale: -1 1; }
-.glow { left: 50%; top: 50%; width: min(78svh, 60vw); aspect-ratio: 1; translate: -50% -52%; border-radius: 50%; background: var(--hero-pale); }
-.motion .glow { transform: scale(0); transition: transform .5s cubic-bezier(.4, 0, .2, 1); } .motion .one .glow { transform: scale(.8); } .motion .open .glow { transform: none; transition: transform 1.1s cubic-bezier(.22, 1, .36, 1); }
-/* The branches draw themselves in once, then their commits land. */
-.motion .branches path { animation: draw 1.5s cubic-bezier(.5, 0, .2, 1) calc(.3s + var(--i) * .18s) backwards; } @keyframes draw { from { stroke-dashoffset: 1; } }
-.motion .branches circle { transform-box: fill-box; transform-origin: center; animation: land .5s cubic-bezier(.3, 1.6, .5, 1) calc(.7s + var(--i) * .2s) backwards; } @keyframes land { from { transform: scale(0); } }
-/* As the team merges, the braces close in on the one who is left. */
-.motion .brace { transition: transform 1s cubic-bezier(.22, 1, .36, 1); } .motion .open .brace[data-side="left"] { transform: translateX(3vw); } .motion .open .brace[data-side="right"] { transform: translateX(3vw); }
 .motion .screen-box { transition: transform .9s cubic-bezier(.4, 0, .2, 1); }
 .screen-box { --u: clamp(.5rem, .86vw, .9rem); top: 0; width: calc(var(--u) * 14.5); padding: calc(var(--u) * 2.3) calc(var(--u) * 1.1) calc(var(--u) * 1.1); margin-top: max(5.2rem, 11svh); background: var(--ink); color: #f1f1ee; border-radius: calc(var(--u) * .5); font: 500 var(--u)/1.65 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; white-space: pre; transform-origin: 50% -5rem; }
 .screen-box[data-side="left"] { left: var(--edge); } .screen-box[data-side="right"] { right: var(--edge); }
@@ -271,7 +258,6 @@ html:not(.motion) .work .steps { display: none; }
 @media (max-aspect-ratio: 1/1) {
   .hero { --h: min(42svh, 95vw); --gap: 30vw; }
   .screen-box { --u: min(.56rem, 2.3vw); margin-top: calc(5.4rem + env(safe-area-inset-top)); } .screen-box[data-side="left"] { left: auto; right: var(--edge); } .screen-box[data-side="right"] { display: none; }
-  .glow { width: 92vw; top: 47%; } .branches { height: 52svh; top: 21svh; } .brace { height: 50svh; top: 53svh; } .brace[data-side="left"] { left: -13vw; } .brace[data-side="right"] { right: -13vw; }
   .motion .one .screen-box { transform: translateY(calc(-100% - 9rem)); }
   .tags span { bottom: calc(var(--chrome) + 6.5svh + var(--h) * 1.13); left: 12%; } .tags span:nth-child(4) { left: 88%; } .tags span:nth-child(2), .tags span:nth-child(3) { display: none; } .tags b { font-size: .85rem; }
   /* Steps of 14px keep the figures a whole number of pixels wide. In-between sizes made the browser redraw them mid-animation. */

@@ -74,7 +74,7 @@ export default function startMotion() {
     at = {
       // Radians of leg swing per figure spacing, so the feet do not slide.
       stride: ((gapWidth() / members[0].offsetHeight) * 560 / 240) * Math.PI * 2,
-      vh: innerHeight, hero: track(hero), work: track(work), contact: top(contact),
+      vh: innerHeight, hero: track(hero), end: top(hero) + hero.offsetHeight, work: track(work), contact: top(contact),
       steps: steps.map(({ section }) => top(section)),
       links: links.map(({ section }) => [top(section), top(section) + section.offsetHeight]),
     };
@@ -175,6 +175,26 @@ export default function startMotion() {
     dots.forEach((d, i) => (i === active ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
   };
 
+  // The page ends at the reveal until the reveal has played, so no flick, however hard, can skip it.
+  const root = document.documentElement;
+  const SETTLE = 800; // ms for the last arm to land and be seen
+  let held = false;
+  let free = false; // a menu link may pass straight through
+  let settled = 0;
+  let pushed = 0;
+  const setHeld = (value) => { held = value; root.classList.toggle("held", value); };
+  const letThrough = () => { free = true; if (held) setHeld(false); };
+  const hold = (dt, now, y) => {
+    const inside = y + innerHeight <= at.end + 1;
+    const full = hero.classList.contains("full");
+    settled = full ? settled + dt : 0;
+    if (!inside) free = false;
+    if (!held) { if (inside && !full && !free) setHeld(true); return false; }
+    // Leftover momentum from the same flick should run out here, not in the next section.
+    if (settled > SETTLE && (now - pushed > 120 || settled > SETTLE + 900)) setHeld(false);
+    return held && full;
+  };
+
   // Scroll progress glides to its target, so a mouse wheel feels as smooth as a finger.
   const glide = { hero: -1, work: -1 };
   let frame = 0;
@@ -197,6 +217,7 @@ export default function startMotion() {
     }
     // Off screen there is nobody watching, so skip the walk.
     if (walk(dt, y > at.hero.top + at.hero.length + at.vh)) busy = true;
+    if (hold(dt, now, y)) busy = true;
     steps.forEach((step, i) => {
       const s = part(y + at.vh - at.steps[i], 0, at.vh * 0.9).toFixed(3);
       if (step.was !== s) { step.was = s; step.blocks.forEach((b) => b.style.setProperty("--s", s)); }
@@ -213,9 +234,21 @@ export default function startMotion() {
   };
   const queue = () => { frame ||= requestAnimationFrame(draw); };
 
-  dots.forEach((dot, i) => on(dot, "click", () => scrollTo({ top: at.work.top + (at.work.length * Math.min(stops, i)) / stops + 1, behavior: "smooth" })));
+  dots.forEach((dot, i) => on(dot, "click", () => letThrough() || scrollTo({ top: at.work.top + (at.work.length * Math.min(stops, i)) / stops + 1, behavior: "smooth" })));
+
+  links.forEach(({ el }) => on(el, "click", letThrough));
+  on($(".rest"), "focusin", (e) => { if (held) { letThrough(); e.target.scrollIntoView({ block: "center" }); } }); // Tab key
+  on(window, "wheel", () => { pushed = performance.now(); free = false; }, { passive: true });
+  on(window, "touchstart", () => { free = false; }, { passive: true });
+  on(window, "touchmove", () => { pushed = performance.now(); }, { passive: true });
 
   measure();
+  // Arriving on a link such as /#work goes there directly.
+  const linked = links.find(({ el }) => el.hash === location.hash);
+  if (linked && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+    free = true;
+    linked.section.scrollIntoView({ behavior: "instant" });
+  }
   draw(performance.now());
   on(window, "scroll", queue, { passive: true });
   // Watching the page's size catches rotation and late fonts, and ignores the mobile address bar.
@@ -230,7 +263,7 @@ export default function startMotion() {
   return () => {
     cancelAnimationFrame(frame);
     watcher.disconnect();
-    document.documentElement.classList.remove("motion");
+    root.classList.remove("motion", "held");
     undo.forEach((f) => f());
   };
 }

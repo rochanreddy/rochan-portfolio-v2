@@ -37,6 +37,8 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Everything after the reveal. It stays shut until the reveal has played, so a hard flick cannot skip it. */}
+        <div className="rest">
         <section className="work" id="work">
           <Steps />
           <div className="work-track" style={{ "--n": projects.length }}>
@@ -98,6 +100,7 @@ export default function Home() {
           <h2>Hire one.<br />Get five.</h2>
           <a className="button lilac" href={mailto}>{email}</a>
         </section>
+        </div>
       </main>
     </>
   );

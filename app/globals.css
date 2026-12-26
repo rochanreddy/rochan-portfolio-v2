@@ -1,5 +1,5 @@
 :root {
-  --ink: #1c2023; --paper: #f1f1ee; --green: #a9b9ab; --lilac: #cbc8d3;
+  --ink: #1c2023; --paper: #f1f1ee; --hero: #d3c5b1; --green: #a9b9ab; --lilac: #cbc8d3;
   --edge: max(clamp(1rem, 2.4vw, 2.5rem), env(safe-area-inset-left), env(safe-area-inset-right));
   /* How much the mobile address bar hides. Zero on desktop. */
   --chrome: calc(100lvh - 100svh);
@@ -10,7 +10,8 @@
 @property --in { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --s { syntax: "<number>"; inherits: false; initial-value: 1; }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--green); }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--hero); }
+html:has(.contact.in) { background: var(--green); } /* what shows when you pull past the end */
 body { background: var(--paper); color: var(--ink); font: 1rem/1.45 var(--body), sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 ul { list-style: none; }
 a, button { color: inherit; font: inherit; touch-action: manipulation; }
@@ -37,7 +38,7 @@ h2 { font-size: clamp(3rem, 8.4vw, 9rem); }
 .bar a:active { opacity: .7; }
 
 /* Hero: the team walks into one */
-.hero { background: var(--green); --floor: radial-gradient(closest-side, rgb(28 32 35 / .26), transparent); --h: min(74svh, 39vw); --gap: 17.4vw; }
+.hero { background: var(--hero); --floor: radial-gradient(closest-side, rgb(28 32 35 / .26), transparent); --h: min(74svh, 39vw); --gap: 17.4vw; }
 .lineup, .solo { position: relative; height: 100lvh; min-height: 20rem; overflow: hidden; }
 h1 { position: absolute; left: 0; right: 0; top: clamp(3.4rem, 7.5svh, 5rem); text-align: center; white-space: nowrap; font-size: min(16vw, 27svh); font-weight: 700; line-height: .9; letter-spacing: -.02em; }
 h1 span { display: inline-block; }
@@ -61,8 +62,11 @@ h1 span { display: inline-block; }
 .solo .button { position: absolute; right: var(--edge); bottom: calc(5svh + var(--chrome)); }
 html:not(.motion) .work .steps { display: none; }
 
-/* Scroll length: half a screen to walk in, about one wheel notch per arm, then time to read it before the work arrives. */
-.motion .hero { height: 345lvh; }
+/* Scroll length: half a screen to walk in, about one wheel notch per arm, then a short rest. */
+.motion .hero { height: 275lvh; }
+/* Until the reveal has played, the page simply ends here. Then the next section's edge rises into view. */
+.motion.held .rest { height: 0; overflow: clip; }
+.motion .work .steps { transition: translate .7s cubic-bezier(.22, 1, .36, 1); } .motion.held .work .steps { translate: 0 100%; }
 .motion .stage { position: sticky; top: 0; height: 100lvh; overflow: hidden; }
 .motion .lineup, .motion .solo { position: absolute; inset: 0; height: auto; min-height: 0; }
 .motion h1 { transform: translate3d(0, calc(var(--title, 0) * (-100% - 7rem)), 0); }

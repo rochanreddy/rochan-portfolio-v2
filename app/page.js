@@ -1,5 +1,5 @@
 import { Figure, HoldingHand, ManyArms, ReachingArm } from "../components/Figure";
-import Scene from "../components/Scene";
+import Scene, { Tags } from "../components/Scene";
 import Screen from "../components/Screens";
 import ScrollMotion from "../components/ScrollMotion";
 import { content } from "./content";
@@ -8,7 +8,7 @@ import { content } from "./content";
 const Steps = () => <div className="steps" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <i key={i} />)}</div>;
 
 export default function Home() {
-  const { name, role, email, team, projects, recordTitle, jobs, schoolTitle, school } = content;
+  const { name, role, email, team, projects, recordTitle, jobs } = content;
   const mailto = `mailto:${email}`;
   return (
     <>
@@ -22,6 +22,7 @@ export default function Home() {
           <div className="stage">
             <Scene />
             <div className="lineup">
+              <Tags />
               <h1><span>Meet</span> <span>the team.</span></h1>
               {team.map((t, i) => (
                 <button type="button" className="member" aria-expanded="false" aria-label={t.title} key={t.title} style={{ "--x": i - 2, "--col": (i - 2) / 2, "--row": i % 2, "--z": [1, 2, 5, 4, 3][i], "--zm": i % 2 ? 1 : 2 }}>
@@ -93,10 +94,6 @@ export default function Home() {
                 <ul>{j.work.map((w, i) => <li className={n || i ? "job" : "job on"} data-prop={w.prop} key={w.did}><b>{w.did}</b><span>{w.using}</span></li>)}</ul>
               </article>
             ))}
-          </div>
-          <div className="school">
-            <h2>{schoolTitle}</h2>
-            <ul>{school.map(([what, where, years]) => <li key={what}><b>{what}</b><span>{where}</span><span>{years}</span></li>)}</ul>
             <a className="button" href={`${mailto}?subject=Full%20record`}>Ask for the full record</a>
           </div>
         </section>

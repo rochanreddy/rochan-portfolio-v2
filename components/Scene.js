@@ -54,15 +54,27 @@ function Wallpaper() {
   );
 }
 
-const Lamp = ({ side }) => (
-  <svg className="lamp" data-side={side} viewBox="0 0 160 300">
-    <path d="M79 0 h3 v150 h-3z" fill="#1c2023" />
-    <path d="M34 214 H126 L160 300 H0Z" fill="#fff4dc" opacity=".28" />
-    <circle cx="80" cy="212" r="15" fill="#fff4dc" />
-    <path d="M70 146 h20 v14 h-20z" fill="#ac6c5e" />
-    <path d="M28 212 C30 176 52 158 80 158 C108 158 130 176 132 212Z" fill="#d08d7e" />
-    <path d="M104 163 C121 172 131 189 132 212 H108 C109 192 108 176 104 163Z" fill="#ac6c5e" />
-  </svg>
+// Two little screens on cords. One writes some code, the other keeps shipping it.
+const Editor = () => (
+  <div className="screen-box" data-side="left">
+    <p><b>const</b> team = [</p>
+    <p>{"  "}<i>"Rochan"</i>,</p>
+    <p>];</p>
+    <p><u>hire</u>(team);<span className="caret" /></p>
+  </div>
+);
+const Terminal = () => (
+  <div className="screen-box" data-side="right">
+    <p><u>$</u> git push</p>
+    <p className="bar-line"><span /></p>
+    <p className="done"><i>✓</i> build passed</p>
+    <p className="done"><i>✓</i> live<span className="caret" /></p>
+  </div>
+);
+
+// Small code tags that float between the team.
+export const Tags = () => (
+  <div className="tags" aria-hidden="true">{["</>", "{ }", "npm i", "200 OK"].map((t) => <span key={t}><b>{t}</b></span>)}</div>
 );
 
 // [angle, length, shade]
@@ -88,7 +100,7 @@ export default function Scene() {
       <div className="glow" />
       <div className="panels">{[0, 1, 2, 3, 4, 5, 6].map((i) => <i key={i} />)}</div>
       <div className="floor"><i /></div>
-      <Lamp side="left" /><Lamp side="right" />
+      <Editor /><Terminal />
       <Plant side="left" /><Plant side="right" />
     </div>
   );

@@ -1,4 +1,4 @@
-// The six objects, drawn around (0, 0), about 100 units wide. No outlines: light comes from the top left.
+// The five objects, drawn around (0, 0), about 100 units wide. No outlines: light comes from the top left.
 const swatches = [["#b67370", "#9f5e5a"], ["#d5957d", "#bb7c66"], ["#e2b381", "#cb9b6c"], ["#e2cc8d", "#cdb476"], ["#a9bf82", "#98af74"], ["#79b496", "#63997d"], ["#77acbf", "#6192a5"], ["#667bb0", "#506497"], ["#8675ad", "#6e5e94"], ["#c184a3", "#a76c8a"]];
 const at = (r, deg) => `${(r * Math.sin((deg * Math.PI) / 180)).toFixed(1)} ${(44 - r * Math.cos((deg * Math.PI) / 180)).toFixed(1)}`;
 const slice = (r, a, b) => `M0 44 L${at(r, a)} A${r} ${r} 0 0 1 ${at(r, b)} Z`;
@@ -77,19 +77,4 @@ function Orb() {
   );
 }
 
-function Tv() {
-  return (
-    <g>
-      <path d="M-4 -40 L-24 -62 M4 -40 L26 -66" stroke="#1c2023" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="-24" cy="-62" r="4" fill="#d08d7e" /><circle cx="26" cy="-66" r="4" fill="#d08d7e" />
-      <path d="M-40 38 h12 l-5 12 h-8z M40 38 h-12 l5 12 h8z" fill="#7b6046" />
-      <rect x="-59" y="-41" width="118" height="83" rx="13" fill="#b4926c" /><rect x="-59" y="-41" width="118" height="78" rx="13" fill="#d1b185" />
-      <rect x="-49" y="-32" width="74" height="61" rx="15" fill="#1c2023" /><rect x="-44" y="-27" width="64" height="51" rx="12" fill="#4b6b72" />
-      <path d="M-44 10 V-15 Q-44 -27 -32 -27 H-4Z" fill="#6d9298" /><path d="M-18 -11 L4 -1 L-18 10Z" fill="#fff4dc" />
-      <circle cx="42" cy="-20" r="7" fill="#fff4dc" /><path d="M42 -20 V-26" stroke="#7b6046" strokeWidth="3" strokeLinecap="round" /><circle cx="42" cy="0" r="5" fill="#d08d7e" />
-      <path d="M36 14 h12 M36 21 h12" stroke="#967655" strokeWidth="3" strokeLinecap="round" />
-    </g>
-  );
-}
-
-export const props = { fan: <Fan />, laptop: <Laptop />, robot: <Robot />, lens: <Lens />, orb: <Orb />, tv: <Tv /> };
+export const props = { fan: <Fan />, laptop: <Laptop />, robot: <Robot />, lens: <Lens />, orb: <Orb /> };

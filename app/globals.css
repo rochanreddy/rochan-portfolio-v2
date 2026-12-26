@@ -36,14 +36,14 @@ h2 { font-size: clamp(3rem, 8.4vw, 9rem); }
 .bar .hello { background: var(--ink); color: #fff; font-weight: 700; margin-left: .5rem; padding-inline: 1.2rem; border: 1px solid #fff; }
 .bar a:active { opacity: .7; }
 
-/* Hero: six people walk into one */
-.hero { background: var(--green); --floor: radial-gradient(closest-side, rgb(28 32 35 / .26), transparent); --h: min(74svh, 39vw); --gap: 14.6vw; }
+/* Hero: the team walks into one */
+.hero { background: var(--green); --floor: radial-gradient(closest-side, rgb(28 32 35 / .26), transparent); --h: min(74svh, 39vw); --gap: 17.4vw; }
 .lineup, .solo { position: relative; height: 100lvh; min-height: 20rem; overflow: hidden; }
 h1 { position: absolute; left: 0; right: 0; top: clamp(3.4rem, 7.5svh, 5rem); text-align: center; white-space: nowrap; font-size: min(16vw, 27svh); font-weight: 700; line-height: .9; letter-spacing: -.02em; }
 h1 span { display: inline-block; }
 .member { position: absolute; z-index: var(--z); left: 50%; bottom: -1svh; height: var(--h); aspect-ratio: 240 / 560; transform: translate3d(calc(-50% + var(--x) * var(--gap) * (1 - var(--m, 0))), 0, 0); }
 .member::before { content: ""; position: absolute; z-index: -1; left: -8%; right: -8%; bottom: -1%; height: 7%; background: var(--floor); transition: opacity .5s; }
-.moving .member::before { opacity: .25; } /* six shadows are about to become one */
+.moving .member::before { opacity: .25; } /* the shadows are about to become one */
 .moving .member { pointer-events: none; }
 .figure { width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%; }
 .hat { transition: transform .35s cubic-bezier(.3, 1.8, .5, 1); }
@@ -61,12 +61,12 @@ h1 span { display: inline-block; }
 .solo .button { position: absolute; right: var(--edge); bottom: calc(5svh + var(--chrome)); }
 html:not(.motion) .work .steps { display: none; }
 
-/* Scroll length: half a screen to walk in, one wheel notch per arm, a short rest. */
-.motion .hero { height: 270lvh; }
+/* Scroll length: half a screen to walk in, about one wheel notch per arm, then time to read it before the work arrives. */
+.motion .hero { height: 345lvh; }
 .motion .stage { position: sticky; top: 0; height: 100lvh; overflow: hidden; }
 .motion .lineup, .motion .solo { position: absolute; inset: 0; height: auto; min-height: 0; }
 .motion h1 { transform: translate3d(0, calc(var(--title, 0) * (-100% - 7rem)), 0); }
-/* The lone figure fades in over the merged six, then the six are let go. */
+/* The lone figure fades in over the merged team, then the team is let go. */
 .motion .many { opacity: 0; } .motion .one .many { opacity: 1; }
 .motion .solo { visibility: hidden; transition: visibility 0s .25s; } .motion .one .solo { visibility: visible; transition: none; }
 .motion .lineup { transition: none; } .motion .one .lineup { visibility: hidden; opacity: 0; transition: opacity .15s .22s, visibility 0s .4s; }
@@ -144,7 +144,7 @@ html:not(.motion) .work .steps { display: none; }
 .org :focus-visible { outline-color: #fff; box-shadow: none; }
 .boss { width: clamp(8rem, 12vw, 12rem); aspect-ratio: 200 / 205; margin: 2.5rem auto 0; background: var(--lilac); overflow: hidden; }
 .boss .figure { height: auto; }
-.chart { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; padding-top: 4rem; }
+.chart { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; padding-top: 4rem; }
 .chart::before { content: ""; position: absolute; left: 50%; top: 0; height: 2rem; border-left: 1.5px solid; }
 .chart > li { position: relative; }
 .chart > li::before { content: ""; position: absolute; left: 50%; top: -2rem; height: 2rem; border-left: 1.5px solid; }
@@ -190,14 +190,14 @@ html:not(.motion) .work .steps { display: none; }
 .motion .contact:not(.in) .reachers svg { transform: translate3d(-115%, 0, 0) scaleY(var(--flip, 1)); }
 .motion .in .reachers svg { transition: transform 1.2s cubic-bezier(.22, 1.28, .38, 1) calc(.15s + var(--turn) * .16s); animation: sway 3.4s ease-in-out calc(1.6s + var(--turn) * .3s) infinite alternate; transform-origin: 0 50%; }
 @keyframes sway { from { rotate: 0deg; } to { rotate: 3deg; } }
-.reachers div:nth-child(1) { --turn: 0; } .reachers div:nth-child(3) { --turn: 1; } .reachers div:nth-child(2) { --turn: 2; } .reachers div:nth-child(4) { --turn: 3; } .reachers div:nth-child(5) { --turn: 4; } .reachers div:nth-child(6) { --turn: 5; }
+.reachers div:nth-child(1) { --turn: 0; } .reachers div:nth-child(3) { --turn: 1; } .reachers div:nth-child(2) { --turn: 2; } .reachers div:nth-child(4) { --turn: 3; } .reachers div:nth-child(5) { --turn: 4; }
 .motion .contact h2 { transition: opacity .6s, transform .9s cubic-bezier(.16, 1, .3, 1); }
 .motion .contact .button { transition: opacity .5s .35s, transform .25s; }
 .motion .contact:not(.in) h2 { opacity: 0; transform: translateY(18%); }
 .motion .contact:not(.in) .button { opacity: 0; }
 .reachers div:nth-child(1) { --l: -7vw; --t: 27%; --r: 6deg; } .reachers div:nth-child(2) { --l: -8vw; --t: 74%; --r: -14deg; }
 .reachers div:nth-child(3) { --l: 75vw; --t: 27%; --r: 174deg; --flip: -1; } .reachers div:nth-child(4) { --l: 76vw; --t: 74%; --r: 194deg; --flip: -1; }
-.reachers div:nth-child(5) { --l: 13vw; --t: -10vw; --r: 82deg; } .reachers div:nth-child(6) { --l: 55vw; --t: -10vw; --r: 98deg; --flip: -1; }
+.reachers div:nth-child(5) { --l: 34vw; --t: -10vw; --r: 90deg; }
 
 /* Hover only where there is a real pointer, so taps never leave a stuck hover. */
 @media (hover: hover) {
@@ -219,6 +219,7 @@ html:not(.motion) .work .steps { display: none; }
 @media (max-width: 560px) {
   .bar { font-size: .9rem; } .bar .tag { gap: .7rem; padding-inline: .8rem; } .bar nav a { padding-inline: .55rem; } .bar nav a:first-child { padding-left: .8rem; } .bar .hello { padding-inline: .8rem; margin-left: .2rem; }
   .chart { grid-template-columns: 1fr 1fr; gap: 1.75rem .8rem; }
+  .chart > li:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - .4rem); margin-inline: auto; }
 }
 
 @media (max-width: 380px) { .bar { font-size: .82rem; } .bar .tag { gap: .5rem; padding-inline: .65rem; } .bar nav a { padding-inline: .42rem; } .bar .hello { padding-inline: .65rem; } }
@@ -226,7 +227,7 @@ html:not(.motion) .work .steps { display: none; }
 
 /* Portrait screens: phones and upright tablets */
 @media (max-aspect-ratio: 1/1) {
-  .hero { --h: min(42svh, 95vw); --gap: 27vw; }
+  .hero { --h: min(42svh, 95vw); --gap: 30vw; }
   /* Steps of 14px keep the figures a whole number of pixels wide. In-between sizes made the browser redraw them mid-animation. */
   @supports (height: round(down, 1px, 1px)) { .hero { --h: round(down, min(42svh, 95vw), 14px); } }
   .bar nav a:not(.hello) { display: none; } .bar .hello { margin: 0; padding-inline: 1.2rem; } .bar .tag { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; min-height: 3.3rem; padding: 0 1rem; line-height: 1.25; } .bar .hello { min-height: 3.3rem; }

@@ -13,7 +13,7 @@ export default function Home() {
     <>
       <ScrollMotion />
       <header className="bar">
-        <a className="tag" href="#top"><b>{name}</b><span>Staff: <b id="staff">6</b></span></a>
+        <a className="tag" href="#top"><b>{name}</b><span>Staff: <b id="staff">{team.length}</b></span></a>
         <nav aria-label="Main"><a href="#work">Work</a><a href="#record">Record</a><a className="hello" href={mailto}>Say hello</a></nav>
       </header>
       <main id="top">
@@ -22,7 +22,7 @@ export default function Home() {
             <div className="lineup">
               <h1><span>Meet</span> <span>the team.</span></h1>
               {team.map((t, i) => (
-                <button type="button" className="member" aria-expanded="false" aria-label={t.title} key={t.title} style={{ "--x": i - 2.5, "--col": (i - 2.5) / 2, "--row": i % 2, "--z": [1, 2, 3, 6, 5, 4][i], "--zm": i % 2 ? 1 : 2 }}>
+                <button type="button" className="member" aria-expanded="false" aria-label={t.title} key={t.title} style={{ "--x": i - 2, "--col": (i - 2) / 2, "--row": i % 2, "--z": [1, 2, 5, 4, 3][i], "--zm": i % 2 ? 1 : 2 }}>
                   <Figure prop={t.prop} />
                   <span className="badge">{t.title}</span>
                 </button>
@@ -95,8 +95,8 @@ export default function Home() {
 
         <section className="contact" id="contact">
           <Steps />
-          <div className="reachers">{[0, 1, 2, 3, 4, 5].map((i) => <div key={i}><ReachingArm /></div>)}</div>
-          <h2>Hire one.<br />Get six.</h2>
+          <div className="reachers">{[0, 1, 2, 3, 4].map((i) => <div key={i}><ReachingArm /></div>)}</div>
+          <h2>Hire one.<br />Get five.</h2>
           <a className="button lilac" href={mailto}>{email}</a>
         </section>
       </main>

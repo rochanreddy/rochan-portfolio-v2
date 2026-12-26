@@ -56,11 +56,11 @@ export default function startMotion() {
   };
   const measure = () => {
     const top = (el) => el.getBoundingClientRect().top + scrollY;
-    // Start the lone figure at exactly the size and spot where the six merge.
+    // Start the lone figure at exactly the size and spot where they all merge.
     const foot = (el) => el.offsetTop + el.offsetHeight;
     solo.style.setProperty("--k", (members[0].offsetHeight / (solo.offsetHeight * 560 / 650)).toFixed(4));
-    solo.style.setProperty("--dy", `${foot(members[3]) - foot(solo)}px`);
-    // How far each figure has to walk, in spacings, and which way: one row of six, or two staggered rows on a tall screen.
+    solo.style.setProperty("--dy", `${foot(members[0]) - foot(solo)}px`);
+    // How far each figure has to walk, in spacings, and which way: one row, or two staggered rows on a tall screen.
     const tall = innerWidth <= innerHeight;
     const rise = (0.27 * members[0].offsetHeight) / gapWidth();
     walkers.forEach((w) => {
@@ -80,7 +80,7 @@ export default function startMotion() {
     };
   };
 
-  // Six walkers. Scrolling says where to go; they walk there at a human pace, legs in step with the ground covered.
+  // Scrolling says where to go; they walk there at a human pace, legs in step with the ground covered.
   const walkers = members.map((el) => ({
     el, reach: 0, dir: 1, heading: 0, m: -1, stride: 0, amount: 0,
     figure: el.querySelector(".figure"),
@@ -88,10 +88,10 @@ export default function startMotion() {
     legs: [...el.querySelectorAll(".hip")].map((hip, n) => ({ hip, knee: hip.querySelector(".knee"), ankle: hip.querySelector(".ankle"), flip: n ? 1 : -1 })),
   }));
   const PACE = 2; // fastest walk, in figure spacings per second
-  let goal = 0;
+  let goal = 0; // how far into the hero, in screen heights
 
   // Then one arm per nudge of the wheel. A fast fling still brings them out one after another.
-  const FIRST = 0.43, NEXT = 0.08, BEAT = 170;
+  const FIRST = 0.68, NEXT = 0.12, BEAT = 150;
   const arms = $$(".limb").sort((a, b) => a.dataset.order - b.dataset.order)
     .map((limb) => $$(`.solo [data-prop="${limb.dataset.prop}"]`)); // the arm, its label and its word
   let shown = 0;
@@ -101,7 +101,7 @@ export default function startMotion() {
     rest = Math.max(0, rest - dt);
     if (want !== shown && (snap || !open || !rest)) {
       shown = snap || !open ? want : shown + Math.sign(want - shown);
-      rest = BEAT;
+      rest = Math.abs(want - shown) > 1 ? BEAT * 0.75 : BEAT; // keep up with a fast scroll
       arms.forEach((pair, i) => pair.forEach((el) => el.classList.toggle("out", i < shown)));
     }
     hero.classList.toggle("full", shown === arms.length);
@@ -128,11 +128,11 @@ export default function startMotion() {
     const s = dt / 1000;
     let busy = false;
     walkers.forEach((w) => {
-      const lag = (Math.min(2.5, Math.max(0.5, w.reach)) - 0.5) * 0.045; // the nearest set off first
-      const want = part(goal, 0.02 + lag, 0.21 + lag);
+      const lag = (Math.min(2.5, Math.max(0.5, w.reach)) - 0.5) * 0.075; // the nearest set off first
+      const want = part(goal, 0.03 + lag, 0.36 + lag);
       const was = w.m;
       const gap = want - was;
-      const cap = (PACE * (goal > 0.36 ? 1.6 : 1) * s) / Math.max(0.5, w.reach);
+      const cap = (PACE * (goal > 0.58 ? 2.4 : 1.15) * s) / Math.max(0.5, w.reach);
       w.m = snap || was < 0 || Math.abs(gap) < 0.001 ? want : was + Math.max(-cap, Math.min(cap, gap * (1 - Math.exp(-s / 0.09))));
       const step = was < 0 || snap ? 0 : (w.m - was) * w.reach;
       const speed = Math.abs(step) / s;
@@ -148,21 +148,21 @@ export default function startMotion() {
     // One figure is left only once everybody has arrived.
     const arrived = walkers.every((w) => w.m > 0.985);
     const here = walkers.filter((w) => w.m > 0.93).length;
-    const one = arrived && goal >= 0.33;
-    const open = one && goal >= 0.36;
-    const count = String(one ? 1 : Math.max(1, 6 - here));
+    const one = arrived && goal >= 0.52;
+    const open = one && goal >= 0.58;
+    const count = String(one ? 1 : Math.max(1, members.length - here));
     if (staff.textContent !== count) staff.textContent = count;
     hero.classList.toggle("one", one);
-    if (open && !hero.classList.contains("open")) rest = 520; // let him step forward first
+    if (open && !hero.classList.contains("open")) rest = goal > FIRST + NEXT ? 240 : 420; // let him step forward first
     hero.classList.toggle("open", open);
     return reach(dt, open, snap) || busy;
   };
 
   const drawHero = (p) => {
-    goal = p;
-    if (p > 0.02) members.forEach((e) => { if (e.getAttribute("aria-expanded") === "true") e.setAttribute("aria-expanded", false); });
-    hero.classList.toggle("moving", p > 0.02);
-    title.style.setProperty("--title", ease(part(p, 0.02, 0.17)).toFixed(4));
+    goal = (p * at.hero.length) / at.vh;
+    if (goal > 0.03) members.forEach((e) => { if (e.getAttribute("aria-expanded") === "true") e.setAttribute("aria-expanded", false); });
+    hero.classList.toggle("moving", goal > 0.03);
+    title.style.setProperty("--title", ease(part(goal, 0.03, 0.29)).toFixed(4));
   };
 
   const drawWork = (p) => {

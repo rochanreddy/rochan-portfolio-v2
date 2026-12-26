@@ -11,7 +11,6 @@ const grips = {
   robot: [[74, 112], [166, 112], 98, 42],
   lens: [[112, 172], [128, 194], 86, 40],
   orb: [[74, 108], [166, 108], 90, 46],
-  tv: [[63, 108], [177, 108], 94, 45],
   card: [[52, 112], [188, 112], 94, 45],
 };
 
@@ -155,11 +154,10 @@ const arms = {
   laptop: [-1, -9, 222, [44, -39], [-358, 190]],
   robot: [-1, 20, 236, [44, -45], [-358, 74]],
   fan: [-1, 50, 214, [12, -58], [-268, -34]],
-  tv: [1, -9, 222, [44, -47], [358, 190]],
-  orb: [1, 20, 236, [44, -45], [354, 74]],
-  lens: [1, 50, 214, [12, -84], [234, -34]],
+  orb: [1, 3, 232, [44, -45], [358, 138]],
+  lens: [1, 41, 222, [12, -84], [262, -20]],
 };
-const carried = ["laptop", "robot", "tv", "orb"];
+const carried = ["laptop", "robot", "orb"];
 
 // Each arm is its own layer, pivoting at the shoulder, so the browser can swing it without redrawing.
 function ExtraArm({ prop, order }) {
@@ -180,9 +178,9 @@ function ExtraArm({ prop, order }) {
 }
 
 export function ManyArms({ team, name, role }) {
-  const order = ["fan", "lens", "robot", "orb", "laptop", "tv"];
+  const order = ["fan", "lens", "robot", "orb", "laptop"];
   return (
-    <div className="many" role="img" aria-label={`Illustration of ${name} in a bowler hat and silver shirt and trousers, face hidden behind a name board, with six extra arms holding objects for ${team.map((t) => t.title.toLowerCase()).join(", ")}`}>
+    <div className="many" role="img" aria-label={`Illustration of ${name} in a bowler hat and silver shirt and trousers, face hidden behind a name board, with extra arms holding objects for ${team.map((t) => t.title.toLowerCase()).join(", ")}`}>
       {Object.keys(arms).map((p) => <ExtraArm key={p} prop={p} order={order.indexOf(p)} />)}
       <svg viewBox="-460 -90 920 650" aria-hidden="true">
         <g transform="translate(-120 0)"><Person prop="card" name={name} role={role} /></g>

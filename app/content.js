@@ -1,5 +1,4 @@
 // Everything you need to edit lives here.
-// The jobs and school below are sample text. Replace them with your own.
 export const content = {
   name: "Rochan",
   role: "Full-stack developer",
@@ -20,15 +19,31 @@ export const content = {
     { screen: "skeo", kind: "AI education website", title: "skeo", summary: "Learn the AI tools that matter by building with them.", built: [["Landing page", "Next.js"], ["Interface", "Tailwind CSS"], ["Campaigns and plans", "Sanity"], ["Data", "MongoDB"]], url: "https://skeoai.com" },
     { screen: "skeoLms", kind: "Learning platform", title: "skeo LMS", summary: "Lessons, quizzes, masterclasses and a job board.", built: [["Student app", "React"], ["Quizzes and grades", "Express"], ["Job board", "MongoDB"], ["Alerts", "Web Push"]], url: "https://lms.skeoai.com" },
   ],
-  recordTitle: "Six jobs. Same guy.",
+  recordTitle: "Two jobs at once.\nSame guy.",
+  // Each line of work: what he did, what with, and the object he picks up for it.
   jobs: [
-    { years: "2024 to Now", title: "Freelance full-stack developer", place: "Self-employed, remote", prop: "laptop" },
-    { years: "2022 to 2024", title: "AI engineer", place: "Quiet Machines, remote", prop: "orb" },
-    { years: "2021 to 2022", title: "Search lead", place: "Fennel & Reed, hybrid", prop: "lens" },
-    { years: "2019 to 2021", title: "Automation specialist", place: "Northgate Supply, on site", prop: "robot" },
-    { years: "2018 to 2019", title: "Product designer", place: "Studio Halfpast, on site", prop: "fan" },
-    { years: "2016 to 2018", title: "Junior web developer", place: "Papercup, on site", prop: "laptop" },
+    {
+      title: "Full-stack developer", place: "Menler Learning Systems, Bengaluru", years: "Jun 2025 to now",
+      work: [
+        { did: "Company website, LMS and internal tools", using: "Next.js, React, Node.js", prop: "laptop" },
+        { did: "Payments, refunds and GST invoices", using: "Cashfree, webhooks", prop: "laptop" },
+        { did: "Admin dashboard for leads, payments and attendance", using: "Express, MongoDB", prop: "fan" },
+        { did: "Certificates, reminders and weekly reports that run themselves", using: "LMS automation", prop: "robot" },
+        { did: "Email outreach to colleges, with its own web crawler", using: "Multi-step campaigns", prop: "robot" },
+        { did: "Pages that search engines can read", using: "Prerendering, schema.org", prop: "lens" },
+        { did: "Servers, storage and background jobs", using: "AWS EC2, S3, Lambda", prop: "laptop" },
+      ],
+    },
+    {
+      title: "Full-stack developer, team lead", place: "MLRITM college website, Hyderabad", years: "Apr 2025 to May 2026",
+      work: [
+        { did: "Led the team that built and launched the official site", using: "Next.js, Tailwind CSS", prop: "laptop" },
+        { did: "One set of components for every department", using: "React", prop: "fan" },
+        { did: "Faster pages that rank better", using: "Server-side rendering", prop: "lens" },
+      ],
+    },
   ],
-  schoolTitle: "He also went to school.",
-  school: "BSc Computer Science, Westmere University, 2016.",
+  schoolTitle: "",
+  school: [
+  ],
 };

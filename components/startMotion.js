@@ -20,6 +20,7 @@ export default function startMotion() {
   toggles($$(".portrait"));
 
   // Job record: the figure picks up the object for the active row.
+  const list = $(".jobs");
   const jobs = $$(".job");
   const poses = $$(".record-figure .pose");
   const pick = (job) => {
@@ -76,6 +77,7 @@ export default function startMotion() {
       stride: ((gapWidth() / members[0].offsetHeight) * 560 / 240) * Math.PI * 2,
       vh: innerHeight, hero: track(hero), end: top(hero) + hero.offsetHeight, work: track(work), contact: top(contact),
       steps: steps.map(({ section }) => top(section)),
+      jobs: jobs.map(top),
       links: links.map(({ section }) => [top(section), top(section) + section.offsetHeight]),
     };
   };
@@ -199,6 +201,7 @@ export default function startMotion() {
   const glide = { hero: -1, work: -1 };
   let frame = 0;
   let last = 0;
+  let lastY = -1;
   const draw = (now) => {
     const dt = Math.min(50, now - last || 16);
     last = now;
@@ -222,6 +225,12 @@ export default function startMotion() {
       const s = part(y + at.vh - at.steps[i], 0, at.vh * 0.9).toFixed(3);
       if (step.was !== s) { step.was = s; step.blocks.forEach((b) => b.style.setProperty("--s", s)); }
     });
+    // The line passing the middle is the one he works on, unless a mouse is choosing.
+    if (y !== lastY && y + at.vh > at.jobs[0] && y < at.contact && !list.matches(":hover")) {
+      const line = y + at.vh * 0.58;
+      pick(jobs[Math.max(0, at.jobs.findLastIndex((t) => t <= line))]);
+    }
+    lastY = y;
     const arrived = (y + at.vh - at.contact) / at.vh;
     if (arrived > 0.55) contact.classList.add("in");
     else if (arrived < 0.25) contact.classList.remove("in");

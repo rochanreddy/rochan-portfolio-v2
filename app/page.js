@@ -1,4 +1,5 @@
 import { Figure, HoldingHand, ManyArms, ReachingArm } from "../components/Figure";
+import Scene from "../components/Scene";
 import Screen from "../components/Screens";
 import ScrollMotion from "../components/ScrollMotion";
 import { content } from "./content";
@@ -19,6 +20,7 @@ export default function Home() {
       <main id="top">
         <section className="hero">
           <div className="stage">
+            <Scene />
             <div className="lineup">
               <h1><span>Meet</span> <span>the team.</span></h1>
               {team.map((t, i) => (
@@ -82,14 +84,19 @@ export default function Home() {
           <Steps />
           <h2>{recordTitle}</h2>
           <div className="record-figure">
-            {team.map((t) => <div className={t.prop === jobs[0].prop ? "pose on" : "pose"} data-prop={t.prop} key={t.prop}><Figure prop={t.prop} /></div>)}
+            {team.map((t) => <div className={t.prop === jobs[0].work[0].prop ? "pose on" : "pose"} data-prop={t.prop} key={t.prop}><Figure prop={t.prop} /></div>)}
           </div>
-          <ul className="jobs">
-            {jobs.map((j, i) => <li className={i ? "job" : "job on"} data-prop={j.prop} key={j.years}><span>{j.years}</span><b>{j.title}</b><span>{j.place}</span></li>)}
-          </ul>
+          <div className="jobs">
+            {jobs.map((j, n) => (
+              <article key={j.place}>
+                <header><h3>{j.title}</h3><p>{j.place}</p><p>{j.years}</p></header>
+                <ul>{j.work.map((w, i) => <li className={n || i ? "job" : "job on"} data-prop={w.prop} key={w.did}><b>{w.did}</b><span>{w.using}</span></li>)}</ul>
+              </article>
+            ))}
+          </div>
           <div className="school">
             <h2>{schoolTitle}</h2>
-            <p>{school}</p>
+            <ul>{school.map(([what, where, years]) => <li key={what}><b>{what}</b><span>{where}</span><span>{years}</span></li>)}</ul>
             <a className="button" href={`${mailto}?subject=Full%20record`}>Ask for the full record</a>
           </div>
         </section>

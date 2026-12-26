@@ -40,6 +40,19 @@ h2 { font-size: clamp(3rem, 8.4vw, 9rem); }
 /* Hero: the team walks into one */
 .hero { background: var(--hero); --floor: radial-gradient(closest-side, rgb(28 32 35 / .26), transparent); --h: min(74svh, 39vw); --gap: 17.4vw; }
 .lineup, .solo { position: relative; height: 100lvh; min-height: 20rem; overflow: hidden; }
+/* Hero backdrop: sun, clouds and a city built from the skyline blocks */
+.hero { --ground: 5svh; }
+.scene { position: sticky; top: 0; height: 100lvh; margin-bottom: -100lvh; overflow: hidden; pointer-events: none; }
+.sun { position: absolute; left: 50%; top: 14%; width: min(78svh, 60vw); aspect-ratio: 1; margin-left: calc(min(78svh, 60vw) / -2); border-radius: 50%; background: #dfd4c3; }
+.city { position: absolute; left: 50%; bottom: calc(var(--ground) - 1px); width: max(100vw, 150svh); margin-left: calc(max(100vw, 150svh) / -2); overflow: visible; }
+.ground { position: absolute; inset: auto 0 0; height: var(--ground); background: #c6b69d; }
+.cloud { position: absolute; width: clamp(5rem, 11vw, 11rem); }
+.cloud[data-id="1"] { left: 4%; top: 24%; } .cloud[data-id="2"] { right: 5%; top: 17%; width: clamp(4rem, 8vw, 8rem); } .cloud[data-id="3"] { right: 19%; top: 40%; width: clamp(3.5rem, 6vw, 6rem); }
+.motion .cloud { animation: drift 26s ease-in-out infinite alternate; } .motion .cloud[data-id="2"] { animation-duration: 34s; animation-direction: alternate-reverse; }
+@keyframes drift { from { transform: translateX(-1.2rem); } to { transform: translateX(1.8rem); } }
+/* As he steps forward the city settles back and the sun opens up behind him. */
+.motion .sun, .motion .city { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+.motion .open .sun { transform: scale(1.16); } .motion .open .city[data-depth="far"] { transform: translateY(9%); } .motion .open .city[data-depth="near"] { transform: translateY(13%); }
 h1 { position: absolute; left: 0; right: 0; top: clamp(3.4rem, 7.5svh, 5rem); text-align: center; white-space: nowrap; font-size: min(16vw, 27svh); font-weight: 700; line-height: .9; letter-spacing: -.02em; }
 h1 span { display: inline-block; }
 .member { position: absolute; z-index: var(--z); left: 50%; bottom: -1svh; height: var(--h); aspect-ratio: 240 / 560; transform: translate3d(calc(-50% + var(--x) * var(--gap) * (1 - var(--m, 0))), 0, 0); }
@@ -68,7 +81,7 @@ html:not(.motion) .work .steps { display: none; }
 .motion.held .rest { height: 0; overflow: clip; }
 .motion .work .steps { transition: translate .7s cubic-bezier(.22, 1, .36, 1); } .motion.held .work .steps { translate: 0 100%; }
 .motion .stage { position: sticky; top: 0; height: 100lvh; overflow: hidden; }
-.motion .lineup, .motion .solo { position: absolute; inset: 0; height: auto; min-height: 0; }
+.motion .scene, .motion .lineup, .motion .solo { position: absolute; margin: 0; inset: 0; height: auto; min-height: 0; }
 .motion h1 { transform: translate3d(0, calc(var(--title, 0) * (-100% - 7rem)), 0); }
 /* The lone figure fades in over the merged team, then the team is let go. */
 .motion .many { opacity: 0; } .motion .one .many { opacity: 1; }
@@ -162,12 +175,15 @@ html:not(.motion) .work .steps { display: none; }
 
 /* Record */
 .record { display: grid; grid-template: "title figure" auto "jobs figure" auto "school figure" 1fr / 2fr 1fr; column-gap: 6vw; padding: clamp(6.5rem, 9vw, 8rem) var(--edge) calc(13vw + 6rem); }
-.record > h2 { grid-area: title; font-size: clamp(3rem, 7vw, 7rem); }
+.record > h2 { grid-area: title; white-space: pre-line; font-size: clamp(3rem, 7vw, 7rem); }
 .school { grid-area: school; margin-top: 3rem; }
 .school h2 { font-size: clamp(2.2rem, 4.4vw, 4.2rem); margin-bottom: .8rem; }
 .school .button { margin-top: 1.3rem; }
-.jobs { grid-area: jobs; margin-top: 2rem; border-top: 1.5px solid; }
-.job { position: relative; display: grid; grid-template-columns: 1.1fr 2fr 2fr; gap: 1rem; padding: .85rem 0; border-bottom: 1.5px solid; cursor: default; }
+.jobs { grid-area: jobs; margin-top: 2.5rem; display: grid; gap: 2.75rem; }
+.jobs header { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.2rem; padding-bottom: .8rem; border-bottom: 1.5px solid; }
+.jobs h3 { font-size: clamp(1.7rem, 2.5vw, 2.4rem); flex: 1 0 100%; margin-bottom: .35rem; } .jobs header p:last-child { margin-left: auto; font-weight: 700; }
+.school li { display: grid; grid-template-columns: 1.4fr 2fr auto; gap: .1rem 1.5rem; padding: .85rem 0; border-top: 1.5px solid; } .school li:last-child { border-bottom: 1.5px solid; } .school ul { margin-top: 1.4rem; }
+.job { position: relative; display: grid; grid-template-columns: 1.7fr 1fr; gap: 1rem; padding: .85rem .7rem .85rem 0; border-bottom: 1.5px solid; cursor: default; }
 .job::before { content: ""; position: absolute; inset: 0; background: var(--lilac); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.3, .8, .3, 1); }
 .job.on::before { transform: none; }
 .job > * { position: relative; transition: transform .35s; }
@@ -228,7 +244,9 @@ html:not(.motion) .work .steps { display: none; }
 
 /* Portrait screens: phones and upright tablets */
 @media (max-aspect-ratio: 1/1) {
-  .hero { --h: min(42svh, 95vw); --gap: 30vw; }
+  .hero { --h: min(42svh, 95vw); --gap: 30vw; --ground: calc(var(--chrome) + 27svh); }
+  .sun { top: 27%; width: 92vw; margin-left: -46vw; } .city { width: 125svh; margin-left: -62.5svh; }
+  .cloud { transition: opacity .3s; } .cloud[data-id="1"] { left: 62%; top: 13%; } .one .cloud[data-id="1"] { opacity: 0; } .cloud[data-id="2"] { right: 78%; top: 38%; } .cloud[data-id="3"] { right: 6%; top: 33%; }
   /* Steps of 14px keep the figures a whole number of pixels wide. In-between sizes made the browser redraw them mid-animation. */
   @supports (height: round(down, 1px, 1px)) { .hero { --h: round(down, min(42svh, 95vw), 14px); } }
   .bar nav a:not(.hello) { display: none; } .bar .hello { margin: 0; padding-inline: 1.2rem; } .bar .tag { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; min-height: 3.3rem; padding: 0 1rem; line-height: 1.25; } .bar .hello { min-height: 3.3rem; }
@@ -257,12 +275,14 @@ html:not(.motion) .work .steps { display: none; }
   .motion .dots { left: calc(var(--edge) - .25rem); right: calc(var(--edge) - .25rem); bottom: calc(var(--chrome) + .3rem + env(safe-area-inset-bottom)); }
   .dots button { flex: 1; }
 
-  .record { grid-template: "title" "figure" "jobs" "school" / 1fr; }
-  .record-figure { position: relative; top: 0; height: 34svh; margin-top: 1.5rem; }
+  /* He stays in view above the list and swaps objects as the lines scroll by. */
+  .record { grid-template: "title" auto "." calc(32svh + 1.5rem) "jobs" auto "school" auto / 1fr; }
+  .record-figure { grid-area: 2 / 1 / 4 / 2; align-self: start; z-index: 2; top: 0; height: 32svh; margin: 1.5rem calc(var(--edge) * -1) 0; }
   .pose { inset: 16% auto auto 50%; height: 78svh; aspect-ratio: 240 / 560; translate: -50%; }
-  .jobs { margin-top: 0; border-top: 0; }
-  .job { grid-template-columns: 6.6rem 1fr; gap: 0 1rem; padding: .7rem 0; cursor: pointer; }
-  .job span:last-child { grid-column: 2; } .job.on > * { transform: none; } .job::before { inset-inline: calc(var(--edge) * -1); }
+  .jobs { margin-top: 1.5rem; }
+  .job { grid-template-columns: 1fr; gap: 0; padding: .7rem 0; cursor: pointer; }
+  .jobs header p:last-child { margin-left: 0; flex: 1 0 100%; } .school li { grid-template-columns: 1fr; }
+  .job.on > * { transform: none; } .job::before { inset-inline: calc(var(--edge) * -1); }
 
   .contact h2 { font-size: 23vw; } .contact .button { font-size: clamp(.95rem, 4.1vw, 1.4rem); padding-inline: 1.1rem; }
   .reachers div { width: 62vw; }

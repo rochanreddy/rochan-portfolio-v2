@@ -1,0 +1,8 @@
+node_modules
+.next
+.env*
+
+# Local only
+_old-version
+preview.html
+*.mp4

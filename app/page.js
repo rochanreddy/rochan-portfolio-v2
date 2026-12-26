@@ -7,7 +7,7 @@ import { content } from "./content";
 const Steps = () => <div className="steps" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <i key={i} />)}</div>;
 
 export default function Home() {
-  const { name, role, email, team, projects, extras, recordTitle, jobs, schoolTitle, school } = content;
+  const { name, role, email, team, projects, recordTitle, jobs, schoolTitle, school } = content;
   const mailto = `mailto:${email}`;
   return (
     <>
@@ -47,7 +47,7 @@ export default function Home() {
                     <p className="kind">{p.kind}</p>
                     <h3>{p.title}</h3>
                     <p className="summary">{p.summary}</p>
-                    <ul>{p.did.map((d) => <li key={d}><span>{d}</span><b>{name}</b></li>)}</ul>
+                    <ul>{p.built.map(([what, tool]) => <li key={what}><span>{what}</span><b>{tool}</b></li>)}</ul>
                     <a className="button" href={p.url}>{p.url.replace("https://", "")}</a>
                   </div>
                   <div className="board"><Screen name={p.screen} title={p.title} /></div>
@@ -57,7 +57,6 @@ export default function Home() {
               <div className="dots" role="group" aria-label="Projects">{projects.map((p) => <button type="button" key={p.title} aria-label={`Go to ${p.title}`} />)}</div>
             </div>
           </div>
-          <ul className="extras">{extras.map((e) => <li key={e.title}><h3>{e.title}</h3><p>{e.summary}</p></li>)}</ul>
         </section>
 
         <section className="org">

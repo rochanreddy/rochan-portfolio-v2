@@ -118,12 +118,13 @@ html:not(.motion) .work .steps { display: none; }
 .screen { width: 100%; height: auto; border-radius: calc(var(--w) * .006); fill: var(--ink); }
 .screen .xs { font: 9px var(--body), sans-serif; } .screen .s { font: 11px var(--body), sans-serif; } .screen .b { font-weight: 700; }
 .screen .m { font: 700 18px var(--body), sans-serif; } .screen .l { font: 700 29px var(--body), sans-serif; letter-spacing: -.03em; } .screen .xl { font: 700 37px var(--body), sans-serif; letter-spacing: -.03em; }
+.screen .mark { font: 700 17px var(--body), sans-serif; letter-spacing: -.03em; } .screen .serif { font-family: Georgia, "Times New Roman", serif; font-size: 32px; letter-spacing: -.02em; }
 .hands, .dots { display: none; }
 .hands { aspect-ratio: 480 / 354; pointer-events: none; }
 .holder { position: absolute; width: 17%; top: 71%; overflow: visible; }
 .holder[data-side="left"] { left: -5.5%; } .holder[data-side="right"] { right: -5.5%; }
 
-.motion .work-track { height: calc(var(--n) * 70lvh); }
+.motion .work-track { height: calc(var(--n) * 74lvh); }
 .motion .work-stage { position: sticky; top: 0; height: 100lvh; overflow: hidden; }
 .motion .project { position: absolute; inset: 0 0 var(--chrome); min-height: 0; pointer-events: none; }
 .motion .project.on .about { pointer-events: auto; }
@@ -135,9 +136,6 @@ html:not(.motion) .work .steps { display: none; }
 .dots button { width: 2.75rem; height: 2.75rem; padding: 0 .25rem; }
 .dots button::before { content: ""; display: block; height: 5px; background: var(--ink); opacity: .28; transition: opacity .2s, transform .2s; }
 .dots button[aria-current]::before { opacity: 1; transform: scaleY(1.6); }
-.extras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; padding: 4rem var(--edge) calc(13vw + 6rem); }
-.extras li { border-top: 1.5px solid; padding-top: .9rem; }
-.extras h3 { font-size: clamp(1.7rem, 2.6vw, 2.6rem); margin-bottom: .3rem; }
 
 /* Org chart */
 .org { color: #fff; padding: clamp(6.5rem, 9vw, 8rem) var(--edge) calc(13vw + 6rem); }
@@ -212,7 +210,6 @@ html:not(.motion) .work .steps { display: none; }
 
 /* Narrow */
 @media (max-width: 900px) {
-  .extras { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
   .chart { grid-template-columns: repeat(3, 1fr); row-gap: 2rem; padding-top: 2rem; }
   .chart > li::before, .chart > li::after { display: none !important; }
 }
@@ -241,7 +238,7 @@ html:not(.motion) .work .steps { display: none; }
   .solo .button { left: 0; right: 0; width: max-content; margin-inline: auto; bottom: var(--b); }
 
   .project { display: flex; flex-direction: column-reverse; justify-content: flex-end; min-height: 0; padding: 5.2rem 0 3rem; }
-  .motion .work-track { height: calc(var(--n) * 62lvh); }
+  .motion .work-track { height: calc(var(--n) * 68lvh); }
   .motion .project { padding: calc(5rem + env(safe-area-inset-top)) 0 0; }
   .about { position: static; width: auto; margin: 0 var(--edge); transform: none; }
   .about h3 { font-size: clamp(2.4rem, 11vw, 5rem); margin: .2rem 0 .4rem; }

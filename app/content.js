@@ -1,5 +1,5 @@
 // Everything you need to edit lives here.
-// The projects, jobs and school below are sample text. Replace them with your own.
+// The jobs and school below are sample text. Replace them with your own.
 export const content = {
   name: "Rochan",
   role: "Full-stack developer",
@@ -13,19 +13,12 @@ export const content = {
     { title: "AI", prop: "orb", skills: ["Retrieval", "Agents", "Local models", "Evaluation"] },
   ],
   // screen: which illustration in components/Screens.js the hands hold up
+  // built: [what it does, what it is made with]
   projects: [
-    { screen: "ferry", kind: "Client work", title: "Tidewright", summary: "Runs a ferry company, from ticket to tide.", did: ["Product design", "Full-stack development", "Timetable engine", "Deployment"], url: "https://tidewright.example" },
-    { screen: "plots", kind: "Client work", title: "Plotwise", summary: "1,900 allotments, one waiting list.", did: ["Design", "Full-stack development", "Maps", "Access control"], url: "https://plotwise.example" },
-    { screen: "type", kind: "Open source", title: "Loose Sorts", summary: "Forty open-source typefaces. Take one.", did: ["Design", "Front end", "Motion", "SEO, AEO, GEO"], url: "https://loosesorts.example" },
-    { screen: "notes", kind: "Self-hosted AI", title: "Hushnote", summary: "Meetings in, notes out. Nothing leaves the building.", did: ["Transcription", "Local models", "API", "Design"], url: "https://hushnote.example" },
-    { screen: "invoices", kind: "Automation", title: "Paychaser", summary: "Invoices that know when to stop asking.", did: ["Workflows", "Safety limits", "Dashboard", "Email delivery"], url: "https://paychaser.example" },
-    { screen: "fern", kind: "Computer vision", title: "Fernlens", summary: "Point it at a leaf.", did: ["Image model", "Mobile app", "Dataset", "Benchmarking"], url: "https://fernlens.example" },
-  ],
-  extras: [
-    { title: "Small Hours", summary: "a radio for night shifts" },
-    { title: "Breadline", summary: "bakery orders by text" },
-    { title: "Lost Gloves", summary: "a city-wide lost and found" },
-    { title: "Kerning Cat", summary: "a type game" },
+    { screen: "menler", kind: "AI education website", title: "Menler", summary: "AI fellowships in India, from first look to enrolment.", built: [["3D landing page", "Three.js"], ["Course checkout", "Express"], ["Leads and admin", "MongoDB"], ["Content studio", "Sanity"]], url: "https://menler.in" },
+    { screen: "menlerLms", kind: "Learning platform", title: "Menler LMS", summary: "Where Menler students attend, submit and get certified.", built: [["Student and mentor app", "React"], ["Live classes", "Zoom"], ["Group chat", "Ably"], ["Grades and attendance", "MongoDB"]], url: "https://lms.menler.in" },
+    { screen: "skeo", kind: "AI education website", title: "skeo", summary: "Learn the AI tools that matter by building with them.", built: [["Landing page", "Next.js"], ["Interface", "Tailwind CSS"], ["Campaigns and plans", "Sanity"], ["Data", "MongoDB"]], url: "https://skeoai.com" },
+    { screen: "skeoLms", kind: "Learning platform", title: "skeo LMS", summary: "Lessons, quizzes, masterclasses and a job board.", built: [["Student app", "React"], ["Quizzes and grades", "Express"], ["Job board", "MongoDB"], ["Alerts", "Web Push"]], url: "https://lms.skeoai.com" },
   ],
   recordTitle: "Six jobs. Same guy.",
   jobs: [

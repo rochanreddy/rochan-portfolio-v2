@@ -1,20 +1,18 @@
 // Each hand is drawn once, for one side, and mirrored where it is used.
 // Change the skin tone here and it updates everywhere.
-export const SKIN = { base: "#b8784a", shade: "#965a33", light: "#cf9468", palm: "#cb8f66", line: "#6b3b20" };
-// Silver formals. Change the shirt or trousers here.
-export const SHIRT = { base: "#c9ced9", dark: "#a9b0bf", light: "#e2e5ec", edge: "#666e82", cuff: "#f6f7fa" };
-export const TROUSERS = { base: "#9299a9", dark: "#7b8294", crease: "#b1b7c4" };
-export const BUTTON = "#7d8598";
-const seam = { fill: "none", stroke: SKIN.line, strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" };
+export const SKIN = { base: "#b5714a", shade: "#99593a", palm: "#c98a64", line: "#8f5032" };
+// The outfit. Cream jacket with teal contour lines, wide lilac trousers.
+export const JACKET = { base: "#fdf3dc", fold: "#f0e0bd", line: "#0f6b66", cuff: "#0f6b66" };
+export const TROUSERS = { base: "#b49ae6", dark: "#9b80d3", fold: "#17181c" };
+const seam = { fill: "none", stroke: SKIN.line, strokeWidth: 1.4, strokeLinecap: "round", strokeLinejoin: "round" };
 
 function Finger({ d, width, fill = SKIN.base }) {
   const s = { d, fill: "none", strokeLinecap: "round", strokeLinejoin: "round" };
-  return <><path {...s} stroke={SKIN.line} strokeWidth={width + 3} /><path {...s} stroke={fill} strokeWidth={width} /></>;
+  return <><path {...s} stroke={SKIN.line} strokeWidth={width + 2.4} /><path {...s} stroke={fill} strokeWidth={width} /></>;
 }
 
 // Fingers curled over the edge of an object, fingertips to +x. With `thumb`, a fist around a handle.
 export function GripHand({ thumb = false }) {
-  const nail = { fill: SKIN.light, stroke: SKIN.line, strokeWidth: 0.9 };
   return (
     <g>
       {thumb && <Finger d="M-9 -13 C-10 -22 -6 -29 -3 -36" width={10} />}
@@ -25,7 +23,6 @@ export function GripHand({ thumb = false }) {
       <Finger d="M-6 -15 Q5 -17 14 -15.5" width={10.5} />
       <path d="M-15 32 C-23 23 -27 8 -24 -6 C-22 -16 -15 -23.5 -5 -24 C-1 -23 -2 -20 -4 -18 C-2 -14 -2 -11 -4 -9 C-2 -5 -2 -1 -4 2 C-2 6 -2 10 -4 13 C-2 17 -3 21 -5 23 C-5 28 -9 32 -15 32Z" fill={SKIN.base} />
       <path d="M-15 32 C-21 25 -25 16 -25 6 C-20 18 -12 24 -5 23.5 C-5 28 -9 32 -15 32Z" fill={SKIN.shade} />
-      <ellipse cx="15.5" cy="-15.6" rx="2.7" ry="3" {...nail} /><ellipse cx="18.5" cy="-4.2" rx="2.7" ry="3.2" {...nail} /><ellipse cx="15.5" cy="8.3" rx="2.7" ry="3" {...nail} /><ellipse cx="10.3" cy="18.4" rx="2.2" ry="2.5" {...nail} />
     </g>
   );
 }
@@ -61,18 +58,17 @@ export function OpenHand() {
   );
 }
 
-// A sleeve along +x, shirt cuff included. The hand starts at x = length.
+// A sleeve along +x, cuff included. The hand starts at x = length.
 export function Sleeve({ length }) {
   const e = length - 34;
+  const line = { fill: "none", stroke: JACKET.line, strokeWidth: 3.4, strokeLinecap: "round", strokeLinejoin: "round" };
   return (
     <g>
       <path d={`M${e} -12 L${length + 4} -11 V11 L${e} 12Z`} fill={SKIN.base} />
-      <path d={`M${e} 3 L${length + 4} 4 V11 L${e} 12Z`} fill={SKIN.shade} />
-      <path d={`M0 -29 C${e * 0.4} -28 ${e * 0.75} -23 ${e} -21 Q${e + 4} 0 ${e} 21 C${e * 0.75} 24 ${e * 0.4} 28 0 29Z`} fill={SHIRT.light} />
-      <path d={`M0 6 C${e * 0.4} 9 ${e * 0.75} 7 ${e + 2} 5 L${e} 21 C${e * 0.75} 24 ${e * 0.4} 28 0 29Z`} fill={SHIRT.base} />
-      <path d={`M${e * 0.34} -26 q9 9 5 20 M${e * 0.62} -23 q7 8 3 16`} fill="none" stroke={SHIRT.dark} strokeWidth="3" strokeLinecap="round" />
-      <rect x={e - 9} y="-22" width="21" height="44" rx="4" fill={SHIRT.cuff} /><path d={`M${e - 9} 6 h21 v12 a4 4 0 0 1 -4 4 h-13 a4 4 0 0 1 -4 -4z`} fill={SHIRT.base} />
-      <path d={`M${e - 9} -21 v42`} stroke={SHIRT.edge} strokeWidth="1.8" strokeLinecap="round" /><circle cx={e + 2} cy="12" r="2.4" fill={BUTTON} />
+      <path d={`M${e - 14} -17 H${e + 14} V17 H${e - 14}Z`} fill={JACKET.cuff} />
+      <path d={`M0 -31 C${e * 0.4} -34 ${e * 0.75} -32 ${e - 4} -23 Q${e + 2} 0 ${e - 4} 23 C${e * 0.75} 33 ${e * 0.4} 34 0 31Z`} fill={JACKET.base} />
+      <path d={`M0 -31 C${e * 0.4} -34 ${e * 0.75} -32 ${e - 4} -23 Q${e + 2} 0 ${e - 4} 23 C${e * 0.75} 33 ${e * 0.4} 34 0 31`} {...line} />
+      <path d={`M${e * 0.42} 30 q-3 -16 12 -26 M${e * 0.74} -27 q-2 12 8 19`} {...line} />
     </g>
   );
 }
@@ -87,9 +83,8 @@ export function HoldingHand({ side }) {
         <path d="M36 200 C35 180 38 162 45 149 C52 135 63 121 73 113 C82 106 92 113 87 123 C80 136 76 148 77 163 C78 178 79 188 79 200Z" style={{ fill: SKIN.base }} {...seam} />
         <path d="M87 123 C80 136 76 148 77 163 C78 178 79 188 79 200 H66 C68 176 66 150 87 123Z" fill={SKIN.shade} />
         <path d="M74 116 q7 1 8 7" {...seam} />
-        <path d="M27 217 Q58 224 89 217 L100 300 H16Z" fill={SHIRT.light} /><path d="M66 221 Q78 220 89 217 L100 300 H68Z" fill={SHIRT.base} />
-        <rect x="27" y="196" width="62" height="25" rx="4" fill={SHIRT.cuff} /><path d="M68 196 h17 a4 4 0 0 1 4 4 v17 a4 4 0 0 1 -4 4 h-17z" fill={SHIRT.base} />
-        <path d="M28 221 H88" stroke={SHIRT.edge} strokeWidth="1.8" strokeLinecap="round" /><circle cx="39" cy="209" r="2.8" fill={BUTTON} />
+        <path d="M31 196 H85 V222 H31Z" fill={JACKET.cuff} />
+        <path d="M25 218 Q58 210 91 218 L104 300 H12Z" fill={JACKET.base} /><path d="M12 300 L25 218 Q58 210 91 218 L104 300 M70 250 q-12 12 -8 34" fill="none" stroke={JACKET.line} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
       </g>
     </svg>
   );

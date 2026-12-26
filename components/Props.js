@@ -25,9 +25,9 @@ function Fan() {
 function Laptop() {
   return (
     <g>
-      <rect x="-57" y="-39" width="114" height="80" rx="8" fill="#1f2641" />
-      <rect x="-57" y="-41" width="114" height="78" rx="8" fill="#38436f" />
-      <path d="M-57 18 V-33 Q-57 -41 -49 -41 H26 L-46 37 H-49 Q-57 37 -57 29Z" fill="#4b5788" />
+      <rect x="-57" y="-39" width="114" height="80" rx="8" fill="#0a4a47" />
+      <rect x="-57" y="-41" width="114" height="78" rx="8" fill="#0f6b66" />
+      <path d="M-57 18 V-33 Q-57 -41 -49 -41 H26 L-46 37 H-49 Q-57 37 -57 29Z" fill="#1c827b" />
       <circle cx="0" cy="-2" r="9" fill="#fff" /><circle cx="0" cy="-2" r="4" fill="#d08d7e" />
     </g>
   );

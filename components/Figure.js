@@ -1,32 +1,19 @@
-import { BUTTON, GripHand, HoldingHand, OpenHand, SHIRT, Sleeve, SKIN, TrayHand, TROUSERS } from "./Hands";
+import { GripHand, HoldingHand, JACKET, OpenHand, Sleeve, SKIN, TrayHand, TROUSERS } from "./Hands";
 import { props } from "./Props";
 
 export { HoldingHand };
-const CREAM = "#fff4dc";
+const HAIR = "#4b2a1d";
+const contour = { fill: "none", stroke: JACKET.line, strokeWidth: 3.2, strokeLinecap: "round", strokeLinejoin: "round" };
 
-// Per object: left hand, right hand, object centre, hat brim height.
+// Per object: left hand, right hand, object centre.
 const grips = {
-  fan: [[101, 140], [139, 140], 92, 43],
-  laptop: [[66, 104], [174, 104], 94, 45],
-  robot: [[74, 112], [166, 112], 98, 42],
-  lens: [[112, 172], [128, 194], 86, 40],
-  orb: [[74, 108], [166, 108], 90, 46],
-  card: [[52, 112], [188, 112], 94, 45],
+  fan: [[101, 140], [139, 140], 92],
+  laptop: [[66, 104], [174, 104], 94],
+  robot: [[74, 112], [166, 112], 98],
+  lens: [[112, 172], [128, 194], 86],
+  orb: [[74, 108], [166, 108], 90],
+  card: [[52, 112], [188, 112], 94],
 };
-
-function Hat({ y }) {
-  return (
-    <g transform={`translate(120 ${y})`}>
-      <g className="hat">
-        <path d="M-34 0 C-36 -30 -24 -46 0 -46 C24 -46 36 -30 34 0Z" fill={CREAM} />
-        <path d="M10 -45 C28 -41 36 -26 34 0 H16 C22 -16 20 -34 10 -45Z" fill="#e8d3b4" />
-        <path d="M-34.5 -13 Q0 -6 34.5 -13 L34 1 H-34Z" fill="#d08d7e" /><path d="M20 -10 Q28 -11 34.5 -13 L34 1 H18Z" fill="#ac6c5e" />
-        <path d="M-56 -5 C-50 3 -26 4 0 4 C26 4 50 3 56 -5 C57 7 34 13 0 13 C-34 13 -57 7 -56 -5Z" fill={CREAM} />
-        <path d="M56 -5 C57 7 34 13 0 13 C-20 13 -38 11 -48 6 C-10 11 36 9 56 -5Z" fill="#e8d3b4" />
-      </g>
-    </g>
-  );
-}
 
 // Hip, knee and ankle are separate groups so startMotion.js can make him walk.
 function Leg() {
@@ -34,27 +21,31 @@ function Leg() {
     <g className="hip">
       <g className="knee">
         <g className="ankle">
-          <path d="M84 516 h24 v18 h-24z" fill="#d08d7e" />
-          <path d="M82 531 H112 V546 H60 C60 536 72 536 82 531Z" fill="#1c2023" /><path d="M59 545 h54 v5 h-54z" fill={CREAM} />
+          <path d="M85 486 H107 V522 H85Z" fill={SKIN.shade} />
+          <path d="M83 512 C92 517 101 517 109 511 C113 520 116 529 116 538 H52 C51 527 62 524 71 521 C77 519 80 516 83 512Z" fill="#fff" />
+          <path d="M72 521 C80 524 85 529 87 536 M80 517 C89 520 94 526 96 534" fill="none" stroke={TROUSERS.base} strokeWidth="3" strokeLinecap="round" />
+          <path d="M50 535 C57 531 62 539 70 535 C78 531 84 539 92 535 C100 531 108 536 117 531 C121 541 118 552 107 552 H60 C49 552 46 542 50 535Z" fill={JACKET.line} />
         </g>
-        <path d="M77.5 414 C77 455 78 492 79 526 H112 C113.5 492 115 455 116.5 414 C116 390 78 390 77.5 414Z" fill={TROUSERS.base} />
-        <path d="M95 420 V520" stroke={TROUSERS.crease} strokeWidth="3" strokeLinecap="round" />
+        <path d="M72 414 C69 446 64 472 60 498 C78 506 100 506 116 500 C118 470 120 444 121 414 C118 386 74 386 72 414Z" fill={TROUSERS.base} />
+        <path d="M116 500 C117 478 118.5 456 119.5 436 C113 456 106 478 104 503 C108 502.5 112 501.5 116 500Z" fill={TROUSERS.dark} />
       </g>
-      <path d="M78 306 C77 345 77 385 77.5 414 C78 438 116 438 116.5 414 C118 392 119.5 375 120 355 V306Z" fill={TROUSERS.base} />
-      <path d="M95 338 V424" stroke={TROUSERS.crease} strokeWidth="3" strokeLinecap="round" />
+      <path d="M72 300 C71 345 72 385 72 414 C74 440 118 440 121 414 C122 392 122 372 122 350 V300Z" fill={TROUSERS.base} />
+      <path d="M80 330 C80 352 84 368 92 380" fill="none" stroke={TROUSERS.dark} strokeWidth="3" strokeLinecap="round" />
     </g>
   );
 }
 
-// The face always stays hidden behind whatever is being held.
+// The face always stays hidden behind whatever is being held. Pointing at him makes him peek a little.
 function Head() {
   return (
-    <g>
-      <path d="M105 118 V146 Q120 162 135 146 V118Z" fill={SKIN.shade} />
-      <path d="M86 88 C78 84 75 92 78 101 C80 109 86 111 89 107Z M154 88 C162 84 165 92 162 101 C160 109 154 111 151 107Z" fill={SKIN.shade} />
-      <path d="M87 60 H153 V98 C153 121 138 137 120 137 C102 137 87 121 87 98Z" fill={SKIN.base} />
-      <path d="M141 60 H153 V98 C153 121 138 137 120 137 C134 128 142 116 142 98Z" fill={SKIN.shade} opacity=".55" />
-      <path d="M85 50 H155 V90 Q150 88 149 78 Q147 67 138 65 H102 Q93 67 91 78 Q90 88 85 90Z" fill="#1b1620" />
+    <g className="head">
+      <path d="M106 114 V152 Q120 166 134 152 V114Z" fill={SKIN.shade} />
+      <path d="M90 80 C82 75 78 83 81 92 C83 101 89 103 93 98Z M150 80 C158 75 162 83 159 92 C157 101 151 103 147 98Z" fill={SKIN.shade} />
+      <path d="M89 50 H151 V94 C151 118 137 134 120 134 C103 134 89 118 89 94Z" fill={SKIN.base} />
+      <path d="M88 84 C91 95 96 101 103 100 C111 95 129 95 137 100 C144 101 149 95 152 84 V98 C152 124 138 141 120 141 C102 141 88 124 88 98Z" fill={HAIR} />
+      <path d="M96 74 h20 v8 a10 10 0 0 1 -20 0z M124 74 h20 v8 a10 10 0 0 1 -20 0z M116 77 h8 M96 77 L85 80 M144 77 L155 80" fill="none" stroke="#e8b23a" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M86 72 C76 50 78 30 92 24 C96 8 126 4 142 12 C156 14 162 32 158 46 C158 56 157 64 154 72 C150 66 149 58 147 51 C132 58 110 56 98 47 C93 54 91 63 90 71Z" fill={HAIR} />
+      <path d="M97 36 C108 26 128 22 146 27 M106 45 C118 37 134 35 149 40" fill="none" stroke="#754533" strokeWidth="3" strokeLinecap="round" />
     </g>
   );
 }
@@ -62,19 +53,17 @@ function Head() {
 function Body() {
   return (
     <g>
+      <path d="M104 320 H136 L122 430 Q120 436 118 430Z" fill={TROUSERS.fold} />
       <g transform="translate(240 0) scale(-1 1)"><Leg /></g>
       <Leg />
-      <path d="M75 304 H165 L163 336 C150 346 134 346 120 338 C106 346 90 346 77 336Z" fill={TROUSERS.base} />
-      <path d="M120 312 V336" stroke={TROUSERS.dark} strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M101 142 C88 145 76 149 70 157 C62 167 62 182 63 200 C65 235 70 270 74 303 H166 C170 270 175 235 177 200 C178 182 178 167 170 157 C164 149 152 145 139 142 L120 160Z" fill={SHIRT.base} />
-      <path d="M156 206 C155 240 152 272 147 303 H166 C170 270 175 235 177 200Z" fill={SHIRT.dark} />
-      <path d="M112 160 H128 V303 H112Z" fill={SHIRT.light} /><path d="M128 170 V303 M84 300 q1 -12 -3 -22 M97 301 q1 -8 -2 -15 M140 301 q-1 -8 2 -15" fill="none" stroke={SHIRT.dark} strokeWidth="2" strokeLinecap="round" />
-      {[196, 228, 260, 290].map((y) => <circle key={y} cx="120" cy={y} r="2.6" fill={BUTTON} />)}
-      <path d="M142 204 h24 v20 l-12 7 -12 -7z" fill={SHIRT.light} stroke={SHIRT.edge} strokeWidth="1.6" strokeLinejoin="round" /><path d="M142 210 h24" stroke={SHIRT.edge} strokeWidth="1.4" />
-      <path d="M73.5 300 H166.5 V314 H73.5Z" fill="#2b2d42" /><rect x="110" y="299" width="20" height="16" rx="2.5" fill="#e2cc8d" /><rect x="114.5" y="303" width="11" height="8" rx="1" fill="#2b2d42" />
+      <path d="M72 300 H168 V338 C152 350 134 350 120 344 C106 350 88 350 72 338Z" fill={TROUSERS.base} />
+      <path d="M121 344 C124 366 124 390 121 412 C117 392 116 366 118 344Z M143 313 H157 L163 352 C158 336 151 323 143 313Z" fill={TROUSERS.fold} />
       <Head />
-      <path d="M100 141 C104 156 112 168 120 177 C128 168 136 156 140 141 Q120 160 100 141Z" fill={SKIN.base} /><path d="M100 141 Q120 172 140 141 L135 151 Q120 166 105 151Z" fill={SKIN.shade} />
-      <path d="M99 138 C103 152 111 166 120 177 L103 186 L87 151Z M141 138 C137 152 129 166 120 177 L137 186 L153 151Z" fill={SHIRT.cuff} stroke={SHIRT.edge} strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M100 146 C82 148 66 154 60 168 C54 188 58 218 60 246 C61 270 62 290 66 306 C84 316 156 316 174 306 C178 290 179 270 180 246 C182 218 186 188 180 168 C174 154 158 148 140 146 Q120 164 100 146Z" fill={JACKET.base} />
+      <path d="M146 312 C158 311 168 309 174 306 C178 290 179 270 180 246 C176 270 164 296 146 312Z" fill={JACKET.fold} />
+      <path d="M100 146 C82 148 66 154 60 168 C54 188 58 218 60 246 C61 270 62 290 66 306 C84 316 156 316 174 306 C178 290 179 270 180 246 C182 218 186 188 180 168 C174 154 158 148 140 146" {...contour} />
+      <path d="M99 145 Q120 169 141 145 M95 149 Q120 180 145 149 M120 170 C122 210 121 260 119 312 M138 262 Q150 266 158 252" {...contour} />
+      <path d="M64 296 C84 306 156 306 176 296" {...contour} />
     </g>
   );
 }
@@ -86,20 +75,18 @@ function BentArm({ to }) {
   const p = (t) => [ex + (x - ex) * t, ey + (y - ey) * t];
   const angle = (Math.atan2(y - ey, x - ex) * 180) / Math.PI;
   const reach = Math.hypot(x - ex, y - ey);
-  const [cx, cy] = p(1 - 34 / reach);
-  const tube = { d: `M79 172 Q56 206 ${ex} ${ey} L${cx.toFixed(1)} ${cy.toFixed(1)}`, fill: "none", strokeLinejoin: "round" };
+  const [cx, cy] = p(1 - 40 / reach);
+  const tube = { d: `M82 178 Q58 206 ${ex} ${ey} L${cx.toFixed(1)} ${cy.toFixed(1)}`, fill: "none", strokeLinejoin: "round" };
   return (
     <g>
       <g transform={`translate(${x} ${y}) rotate(${angle.toFixed(1)})`}>
-        <path d="M-36 -11 H-10 V11 H-36Z" fill={SKIN.base} />
+        <path d="M-40 -11 H-10 V11 H-40Z" fill={SKIN.base} />
       </g>
-      <circle cx="79" cy="172" r="16" fill={SHIRT.light} />
-      <path {...tube} stroke={SHIRT.edge} strokeWidth="35.6" />
-      <path {...tube} stroke={SHIRT.light} strokeWidth="32" />
-      <path d={`M${ex + 9} ${ey - 26} q-8 9 -19 9 M${ex + 12} ${ey - 14} q-10 9 -20 7`} fill="none" stroke={SHIRT.dark} strokeWidth="3" strokeLinecap="round" />
-      <g transform={`translate(${x} ${y}) rotate(${angle.toFixed(1)})`}>
-        <rect x="-46" y="-18.5" width="17" height="37" rx="4" fill={SHIRT.cuff} stroke={SHIRT.edge} strokeWidth="1.8" /><circle cx="-37.5" cy="9" r="2.2" fill={BUTTON} />
-      </g>
+      <path {...tube} stroke={JACKET.line} strokeWidth="46" />
+      <circle cx="82" cy="178" r="25" fill={JACKET.base} />
+      <path {...tube} stroke={JACKET.base} strokeWidth="39.5" />
+      <path d={`M${ex + 15} ${ey - 16} q-9 12 -22 10`} {...contour} />
+      <rect x="-45" y="-22" width="17" height="44" rx="6" fill={JACKET.cuff} transform={`translate(${x} ${y}) rotate(${angle.toFixed(1)})`} />
     </g>
   );
 }
@@ -118,13 +105,12 @@ function Card({ name, role }) {
 }
 
 function Person({ prop, name, role }) {
-  const [left, right, y, hat] = grips[prop];
+  const [left, right, y] = grips[prop];
   return (
     <g>
       <Body />
       <BentArm to={left} />
       <g transform={mirror}><BentArm to={flip(right)} /></g>
-      <Hat y={hat} />
       <g transform={`translate(120 ${y})`}>{prop === "card" ? <Card name={name} role={role} /> : props[prop]}</g>
       <g transform={`translate(${left.join(" ")})`}><GripHand /></g>
       <g transform={`translate(${right.join(" ")}) scale(-1 1)`}><GripHand /></g>
@@ -132,9 +118,12 @@ function Person({ prop, name, role }) {
   );
 }
 
+const Shadow = () => <path d="M34 549 a46 7 0 1 0 92 0 a46 7 0 1 0 -92 0 M114 549 a46 7 0 1 0 92 0 a46 7 0 1 0 -92 0" fill="#e58a84" />;
+
 export function Figure({ prop, name, role, crop = false }) {
   return (
     <svg className="figure" viewBox={crop ? "20 -30 200 285" : "0 0 240 560"} aria-hidden="true">
+      {!crop && <Shadow />}
       <Person prop={prop} name={name} role={role} />
     </svg>
   );
@@ -180,10 +169,10 @@ function ExtraArm({ prop, order }) {
 export function ManyArms({ team, name, role }) {
   const order = ["fan", "lens", "robot", "orb", "laptop"];
   return (
-    <div className="many" role="img" aria-label={`Illustration of ${name} in a bowler hat and silver shirt and trousers, face hidden behind a name board, with extra arms holding objects for ${team.map((t) => t.title.toLowerCase()).join(", ")}`}>
+    <div className="many" role="img" aria-label={`Illustration of ${name} in a cream jacket and wide lilac trousers, face hidden behind a name board, with extra arms holding objects for ${team.map((t) => t.title.toLowerCase()).join(", ")}`}>
       {Object.keys(arms).map((p) => <ExtraArm key={p} prop={p} order={order.indexOf(p)} />)}
       <svg viewBox="-460 -90 920 650" aria-hidden="true">
-        <g transform="translate(-120 0)"><Person prop="card" name={name} role={role} /></g>
+        <g transform="translate(-120 0)"><Shadow /><Person prop="card" name={name} role={role} /></g>
         <g className="labels">
           {team.map(({ title, prop }) => <text key={title} data-prop={prop} x={arms[prop][4][0]} y={arms[prop][4][1]} textAnchor={arms[prop][0] < 0 ? "end" : "start"}>{title}</text>)}
         </g>

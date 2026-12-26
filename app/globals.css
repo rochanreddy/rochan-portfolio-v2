@@ -1,5 +1,5 @@
 :root {
-  --ink: #1c2023; --paper: #f1f1ee; --hero: #a9c0c0; --hero-deep: #98b2b3; --hero-pale: #c1d3d2; --green: #a9b9ab; --lilac: #cbc8d3;
+  --ink: #1c2023; --paper: #f1f1ee; --hero: #ffb81f; --hero-deep: #f2a000; --hero-pale: #ffcb57; --green: #a9b9ab; --lilac: #cbc8d3;
   --edge: max(clamp(1rem, 2.4vw, 2.5rem), env(safe-area-inset-left), env(safe-area-inset-right));
   /* How much the mobile address bar hides. Zero on desktop. */
   --chrome: calc(100lvh - 100svh);

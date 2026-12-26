@@ -10,7 +10,7 @@ export const metadata = {
   description: `Meet the team. It's one guy: ${content.name}, ${content.role.toLowerCase()}.`,
 };
 
-export const viewport = { themeColor: "#a9c0c0", viewportFit: "cover" };
+export const viewport = { themeColor: "#ffb81f", viewportFit: "cover" };
 
 export default function RootLayout({ children }) {
   return (

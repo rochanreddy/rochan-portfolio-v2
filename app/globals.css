@@ -40,19 +40,24 @@ h2 { font-size: clamp(3rem, 8.4vw, 9rem); }
 /* Hero: the team walks into one */
 .hero { background: var(--hero); --floor: radial-gradient(closest-side, rgb(28 32 35 / .26), transparent); --h: min(74svh, 39vw); --gap: 17.4vw; }
 .lineup, .solo { position: relative; height: 100lvh; min-height: 20rem; overflow: hidden; }
-/* Hero backdrop: sun, clouds and a city built from the skyline blocks */
-.hero { --ground: 5svh; }
+/* Hero backdrop: a papered room with panels, a rug, lamps and plants */
+.hero { --ground: 9svh; --dado: 21svh; }
 .scene { position: sticky; top: 0; height: 100lvh; margin-bottom: -100lvh; overflow: hidden; pointer-events: none; }
-.sun { position: absolute; left: 50%; top: 14%; width: min(78svh, 60vw); aspect-ratio: 1; margin-left: calc(min(78svh, 60vw) / -2); border-radius: 50%; background: #dfd4c3; }
-.city { position: absolute; left: 50%; bottom: calc(var(--ground) - 1px); width: max(100vw, 150svh); margin-left: calc(max(100vw, 150svh) / -2); overflow: visible; }
-.ground { position: absolute; inset: auto 0 0; height: var(--ground); background: #c6b69d; }
-.cloud { position: absolute; width: clamp(5rem, 11vw, 11rem); }
-.cloud[data-id="1"] { left: 4%; top: 24%; } .cloud[data-id="2"] { right: 5%; top: 17%; width: clamp(4rem, 8vw, 8rem); } .cloud[data-id="3"] { right: 19%; top: 40%; width: clamp(3.5rem, 6vw, 6rem); }
-.motion .cloud { animation: drift 26s ease-in-out infinite alternate; } .motion .cloud[data-id="2"] { animation-duration: 34s; animation-direction: alternate-reverse; }
-@keyframes drift { from { transform: translateX(-1.2rem); } to { transform: translateX(1.8rem); } }
-/* As he steps forward the city settles back and the sun opens up behind him. */
-.motion .sun, .motion .city { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
-.motion .open .sun { transform: scale(1.16); } .motion .open .city[data-depth="far"] { transform: translateY(9%); } .motion .open .city[data-depth="near"] { transform: translateY(13%); }
+.scene > * { position: absolute; }
+.paper { inset: 0; width: 100%; height: 100%; }
+.glow { left: 50%; top: 14%; width: min(78svh, 60vw); aspect-ratio: 1; margin-left: calc(min(78svh, 60vw) / -2); border-radius: 50%; background: #efe6d8; opacity: .5; }
+.panels { inset: auto 0 var(--ground); height: var(--dado); display: flex; gap: 1.4vw; padding: 1.6rem 1.4vw 1.5rem; background: #c9baa4; border-top: .6rem solid #dccfbc; border-bottom: .7rem solid #b8a78e; }
+.panels i { flex: 1; border: 2px solid #b8a78e; box-shadow: inset 0 0 0 .35rem #c9baa4, inset 0 0 0 calc(.35rem + 1.5px) #d8cab5; }
+.floor { inset: auto 0 0; height: var(--ground); background: #b9a78d; }
+.floor i { position: absolute; left: 50%; top: 14%; width: 92vw; height: 150%; margin-left: -46vw; border-radius: 50%; background: var(--green); box-shadow: inset 0 0 0 .5rem var(--green), inset 0 0 0 calc(.5rem + 2px) #8fa293; }
+.lamp { width: clamp(4.5rem, 8vw, 8rem); top: 0; transform-origin: 50% 0; } .lamp[data-side="left"] { left: 4.5%; } .lamp[data-side="right"] { right: 4.5%; }
+.plant { height: 44svh; bottom: calc(var(--ground) - 4svh); } .plant[data-side="left"] { left: -4.5vw; } .plant[data-side="right"] { right: -4.5vw; }
+.motion .lamp { animation: swing 5s ease-in-out infinite alternate; } .motion .lamp[data-side="right"] { animation-duration: 6.2s; animation-direction: alternate-reverse; }
+@keyframes swing { from { rotate: -1.6deg; } to { rotate: 1.6deg; } }
+/* As he steps forward the light opens up behind him and the plants make room for his arms and the headline. */
+.motion .glow { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); } .motion .open .glow { transform: scale(1.16); }
+.motion .plant, .motion .lamp { transition: transform .9s cubic-bezier(.4, 0, .2, 1); }
+.motion .open .plant[data-side="left"] { transform: translateX(-110%); } .motion .open .plant[data-side="right"] { transform: translateX(110%); }
 h1 { position: absolute; left: 0; right: 0; top: clamp(3.4rem, 7.5svh, 5rem); text-align: center; white-space: nowrap; font-size: min(16vw, 27svh); font-weight: 700; line-height: .9; letter-spacing: -.02em; }
 h1 span { display: inline-block; }
 .member { position: absolute; z-index: var(--z); left: 50%; bottom: -1svh; height: var(--h); aspect-ratio: 240 / 560; transform: translate3d(calc(-50% + var(--x) * var(--gap) * (1 - var(--m, 0))), 0, 0); }
@@ -244,9 +249,13 @@ html:not(.motion) .work .steps { display: none; }
 
 /* Portrait screens: phones and upright tablets */
 @media (max-aspect-ratio: 1/1) {
-  .hero { --h: min(42svh, 95vw); --gap: 30vw; --ground: calc(var(--chrome) + 27svh); }
-  .sun { top: 27%; width: 92vw; margin-left: -46vw; } .city { width: 125svh; margin-left: -62.5svh; }
-  .cloud { transition: opacity .3s; } .cloud[data-id="1"] { left: 62%; top: 13%; } .one .cloud[data-id="1"] { opacity: 0; } .cloud[data-id="2"] { right: 78%; top: 38%; } .cloud[data-id="3"] { right: 6%; top: 33%; }
+  .hero { --h: min(42svh, 95vw); --gap: 30vw; --ground: calc(var(--chrome) + 32svh); }
+  .glow { top: 27%; width: 92vw; margin-left: -46vw; } .hero { --dado: 13svh; }
+  .panels { gap: 3vw; padding: 1rem 3vw .9rem; } .panels i:nth-child(n+5) { display: none; }
+  .floor i { width: 120vw; margin-left: -60vw; top: 7%; height: 28svh; }
+  .lamp { width: min(24vw, 13svh); } .lamp[data-side="left"] { display: none; } .lamp[data-side="right"] { right: 9%; }
+  .motion .one .lamp { transform: translateY(-105%); }
+  .plant { height: 27svh; bottom: calc(var(--ground) - 2svh); } .plant[data-side="left"] { left: -8vw; } .plant[data-side="right"] { right: -8vw; }
   /* Steps of 14px keep the figures a whole number of pixels wide. In-between sizes made the browser redraw them mid-animation. */
   @supports (height: round(down, 1px, 1px)) { .hero { --h: round(down, min(42svh, 95vw), 14px); } }
   .bar nav a:not(.hello) { display: none; } .bar .hello { margin: 0; padding-inline: 1.2rem; } .bar .tag { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; min-height: 3.3rem; padding: 0 1rem; line-height: 1.25; } .bar .hello { min-height: 3.3rem; }

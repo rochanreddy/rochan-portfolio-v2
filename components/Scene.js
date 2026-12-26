@@ -1,44 +1,95 @@
-// The hero backdrop: a quiet city in tones of the hero colour, cut from the same blocks as the edges between sections.
-const FAR = "#c9baa4", NEAR = "#beae96", LIGHT = "#dfd4c3";
-const LIT = ["#cbc8d3", "#a9b9ab", "#e6c9a8"]; // a few windows wear the site's own colours
+// The hero backdrop: a papered room. The wallpaper is a deco scallop with the team's own objects in it.
+const WALL = "#d3c5b1", LINE = "#c3b299", SHAPE = "#c8b9a2", PALE = "#dfd4c3";
+const R = 70; // radius of one scallop
 
-// [left, width, height, window columns]
-const far = [[0, 130, 210], [130, 90, 320], [220, 150, 250], [400, 110, 370], [510, 130, 280], [680, 90, 330], [770, 120, 400], [890, 110, 290], [1030, 120, 350], [1150, 140, 260], [1310, 100, 380], [1410, 190, 230]];
-const near = [[0, 90, 170, 2], [90, 140, 110, 0], [230, 120, 220, 3], [350, 130, 130, 0], [480, 100, 190, 2], [580, 150, 95, 0], [870, 140, 105, 0], [1010, 110, 200, 3], [1120, 140, 125, 0], [1260, 120, 235, 3], [1380, 120, 120, 0], [1500, 100, 180, 2]];
+// Each object fits a box of about 56 around 0,0.
+const motifs = [
+  <g key="fan">
+    <path d="M0 22 L-31 -6 A42 42 0 0 1 31 -6Z" fill={SHAPE} />
+    <path d="M0 22 L-19 -15 M0 22 L-7 -20 M0 22 L7 -20 M0 22 L19 -15" stroke={WALL} strokeWidth="2" />
+    <circle cx="0" cy="21" r="4" fill={SHAPE} />
+  </g>,
+  <g key="laptop">
+    <path d="M-25 -18 H25 V14 H-25Z M-31 17 H31 V22 H-31Z" fill={SHAPE} /><circle cx="0" cy="-2" r="4.5" fill={WALL} />
+  </g>,
+  <g key="robot">
+    <path d="M-2 -28 H2 V-19 H-2Z M-19 -19 H19 V7 H-19Z M-25 -11 H-21 V0 H-25Z M21 -11 H25 V0 H21Z M-13 10 H13 V24 H-13Z" fill={SHAPE} />
+    <path d="M-13 -12 H13 V-3 H-13Z M-7 1 H7 V3.5 H-7Z" fill={WALL} /><circle cx="0" cy="-29" r="4" fill={SHAPE} />
+  </g>,
+  <g key="lens">
+    <circle cx="0" cy="-9" r="17" fill="none" stroke={SHAPE} strokeWidth="6" /><path d="M-3.5 11 H3.5 V29 H-3.5Z" fill={SHAPE} />
+    <path d="M-9 -11 A10 10 0 0 1 0 -19" fill="none" stroke={SHAPE} strokeWidth="3" strokeLinecap="round" />
+  </g>,
+  <g key="orb">
+    <circle cx="0" cy="-5" r="22" fill={SHAPE} /><path d="M-15 19 H15 V25 H-15Z" fill={SHAPE} />
+    <path d="M0 -17 L3 -8 L12 -5 L3 -2 L0 7 L-3 -2 L-12 -5 L-3 -8Z" fill={WALL} />
+  </g>,
+  <g key="hat">
+    <path d="M-20 9 C-21 -13 -14 -23 0 -23 C14 -23 21 -13 20 9Z" fill={SHAPE} /><path d="M-20.5 -1 Q0 5 20.5 -1 V6 Q0 12 -20.5 6Z" fill={WALL} />
+    <path d="M-34 6 C-28 13 -14 14 0 14 C14 14 28 13 34 6 C36 16 18 21 0 21 C-18 21 -36 16 -34 6Z" fill={SHAPE} />
+  </g>,
+];
 
-const windows = near.flatMap(([x, w, h, columns], b) => {
-  const gap = w / (columns + 1);
-  return Array.from({ length: columns * Math.floor((h - 40) / 34) }, (_, i) => {
-    const column = i % columns, row = Math.floor(i / columns);
-    const pick = (b * 5 + i * 7) % 11;
-    return { x: x + gap * (column + 1) - 7, y: 400 - h + 24 + row * 34, fill: LIT[pick] || LIGHT, dim: pick > 7 };
-  });
-});
+function Wallpaper() {
+  // Rows are painted top to bottom, so each one tucks under the next.
+  const lobes = [-1, 0, 1, 2, 3].flatMap((row) => [0, 1, 2, 3].map((n) => {
+    const odd = row % 2 !== 0;
+    return { row, n, x: (odd ? 0 : R) + n * 2 * R, y: row * R, motif: motifs[(n % 3) + (odd ? 3 : 0)] };
+  }));
+  return (
+    <svg className="paper">
+      <defs>
+        <pattern id="scallops" width={6 * R} height={2 * R} patternUnits="userSpaceOnUse">
+          {lobes.map(({ row, n, x, y, motif }) => (
+            <g key={`${row}.${n}`} transform={`translate(${x} ${y})`}>
+              <circle r={R} fill={WALL} stroke={LINE} strokeWidth="2" />
+              <circle r={R - 7} fill="none" stroke={PALE} strokeWidth="1.5" />
+              <g transform="translate(0 -13)">{motif}</g>
+            </g>
+          ))}
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#scallops)" />
+    </svg>
+  );
+}
 
-const Cloud = ({ id }) => (
-  <svg className="cloud" data-id={id} viewBox="0 0 200 60">
-    <path d="M0 40 H34 V20 H72 V0 H128 V26 H168 V40 H200 V60 H0Z" fill={LIGHT} />
+const Lamp = ({ side }) => (
+  <svg className="lamp" data-side={side} viewBox="0 0 160 300">
+    <path d="M79 0 h3 v150 h-3z" fill="#1c2023" />
+    <path d="M34 214 H126 L160 300 H0Z" fill="#fff4dc" opacity=".28" />
+    <circle cx="80" cy="212" r="15" fill="#fff4dc" />
+    <path d="M70 146 h20 v14 h-20z" fill="#ac6c5e" />
+    <path d="M28 212 C30 176 52 158 80 158 C108 158 130 176 132 212Z" fill="#d08d7e" />
+    <path d="M104 163 C121 172 131 189 132 212 H108 C109 192 108 176 104 163Z" fill="#ac6c5e" />
+  </svg>
+);
+
+// [angle, length, shade]
+const fronds = [[-62, 0.72, 1], [60, 0.76, 1], [-40, 0.98, 0], [42, 0.92, 1], [-20, 1.12, 1], [21, 1.16, 0], [0, 1.26, 0]];
+const Plant = ({ side }) => (
+  <svg className="plant" data-side={side} viewBox="0 0 240 380">
+    {fronds.map(([angle, size, dark]) => (
+      <g key={angle} transform={`translate(120 282) rotate(${angle}) scale(${size})`}>
+        <path d="M0 0 C-10 -50 -34 -96 -27 -146 C-24 -174 -10 -196 0 -212 C10 -196 24 -174 27 -146 C34 -96 10 -50 0 0Z" fill={dark ? "#728c79" : "#86a08d"} />
+        <path d="M0 0 C10 -50 34 -96 27 -146 C24 -174 10 -196 0 -212Z" fill={dark ? "#637c6a" : "#768f7d"} />
+        <path d="M0 -20 V-190" stroke="#a9b9ab" strokeWidth="2" />
+      </g>
+    ))}
+    <path d="M66 276 H174 V298 H166 L156 380 H84 L74 298 H66Z" fill="#d08d7e" />
+    <path d="M142 276 H174 V298 H166 L156 380 H130Z" fill="#ac6c5e" /><path d="M66 298 H174 V303 H66Z" fill="#ac6c5e" opacity=".6" />
   </svg>
 );
 
 export default function Scene() {
   return (
     <div className="scene" aria-hidden="true">
-      <div className="sun" />
-      <Cloud id="1" /><Cloud id="2" /><Cloud id="3" />
-      <svg className="city" data-depth="far" viewBox="0 0 1600 400">
-        {far.map(([x, w, h]) => <rect key={x} x={x} y={400 - h} width={w + 1} height={h} fill={FAR} />)}
-        {/* Aerial, water tank and crane */}
-        <path d="M452 30 V-26 M440 -8 H464 M444 -18 H460" stroke={FAR} strokeWidth="5" fill="none" />
-        <path d="M1182 140 V116 H1176 V84 L1200 68 L1224 84 V116 H1218 V140 H1212 V116 H1188 V140Z" fill={FAR} />
-        <path d="M262 150 V22 M232 40 H366 M262 22 L232 40 M262 22 L340 40 M346 40 V78" stroke={FAR} strokeWidth="6" fill="none" />
-        <path d="M335 78 h22 v16 h-22z" fill={FAR} />
-      </svg>
-      <svg className="city" data-depth="near" viewBox="0 0 1600 400">
-        {near.map(([x, w, h]) => <rect key={x} x={x} y={400 - h} width={w + 1} height={h} fill={NEAR} />)}
-        {windows.map((w) => <rect key={`${w.x}-${w.y}`} x={w.x} y={w.y} width="14" height="18" fill={w.fill} opacity={w.dim ? 0.35 : 0.8} />)}
-      </svg>
-      <div className="ground" />
+      <Wallpaper />
+      <div className="glow" />
+      <div className="panels">{[0, 1, 2, 3, 4, 5, 6].map((i) => <i key={i} />)}</div>
+      <div className="floor"><i /></div>
+      <Lamp side="left" /><Lamp side="right" />
+      <Plant side="left" /><Plant side="right" />
     </div>
   );
 }

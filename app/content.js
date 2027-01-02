@@ -3,6 +3,7 @@ export const content = {
   name: "Rochan",
   role: "Full-stack developer",
   email: "ayireddyrochanreddy123@gmail.com",
+  whatsapp: "919059682992", // country code first, digits only
   intro: "Design, development, automation, search and AI, all in one place.",
   // prop: fan | laptop | robot | lens | orb.
   team: [

@@ -10,12 +10,13 @@ const Lip = () => <div className="lip" aria-hidden="true" />;
 export default function Home() {
   const { name, role, email, intro, team, projects, recordTitle, jobs } = content;
   const mailto = `mailto:${email}`;
+  const whatsapp = { href: `https://wa.me/${content.whatsapp}`, target: "_blank", rel: "noreferrer" };
   return (
     <>
       <ScrollMotion />
       <header className="bar">
         <a className="tag" href="#top"><b>{name}</b><span>Staff: <b id="staff">{team.length}</b></span></a>
-        <nav aria-label="Main"><a href="#work">Work</a><a href="#record">Record</a><a className="hello" href={mailto}>Say hello</a></nav>
+        <nav aria-label="Main"><a href="#work">Work</a><a href="#record">Record</a><a className="hello" {...whatsapp}>Say hello</a></nav>
       </header>
       <main id="top">
         <section className="hero">
@@ -26,7 +27,7 @@ export default function Home() {
               <div className="intro">
                 <h1><span>Meet</span> <span>the team.</span></h1>
                 <p>{intro}</p>
-                <div className="pills"><a className="button" href="#work">See the work</a><a className="button second" href={mailto}>Say hello</a></div>
+                <div className="pills"><a className="button" href="#work">See the work</a><a className="button second" {...whatsapp}>Say hello</a></div>
               </div>
               {team.map((t, i) => (
                 <button type="button" className="member" aria-expanded="false" aria-label={t.title} key={t.title} style={{ "--x": i - 2, "--col": (i - 2) / 2, "--row": i % 2, "--z": [1, 2, 5, 4, 3][i], "--zm": i % 2 ? 1 : 2 }}>

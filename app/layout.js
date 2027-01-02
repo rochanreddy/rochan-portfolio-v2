@@ -1,20 +1,19 @@
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import { content } from "./content";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz", "wdth"], variable: "--display" });
-const body = Instrument_Sans({ subsets: ["latin"], variable: "--body" });
+const sans = Inter({ subsets: ["latin"], axes: ["opsz"], variable: "--sans" });
 
 export const metadata = {
   title: `${content.name}, ${content.role.toLowerCase()}`,
   description: `Meet the team. It's one guy: ${content.name}, ${content.role.toLowerCase()}.`,
 };
 
-export const viewport = { themeColor: "#e1dfda", viewportFit: "cover" };
+export const viewport = { themeColor: "#ffffff", viewportFit: "cover" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={sans.variable}>
       <body>{children}</body>
     </html>
   );

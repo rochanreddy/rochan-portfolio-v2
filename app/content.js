@@ -3,6 +3,7 @@ export const content = {
   name: "Rochan",
   role: "Full-stack developer",
   email: "ayireddyrochanreddy123@gmail.com",
+  intro: "Design, development, automation, search and AI, all in one place.",
   // prop: fan | laptop | robot | lens | orb.
   team: [
     { title: "Design", prop: "fan", skills: ["Interfaces", "Type and colour", "Prototypes", "Design systems"] },

@@ -22,10 +22,12 @@ export default function startMotion() {
   // Job record: the figure picks up the object for the active row.
   const list = $(".jobs");
   const jobs = $$(".job");
+  const panel = $(".record-figure");
   const poses = $$(".record-figure .pose");
   const pick = (job) => {
     if (job.classList.contains("on")) return;
     jobs.forEach((j) => j.classList.toggle("on", j === job));
+    panel.dataset.prop = job.dataset.prop; // the panel takes that skill's colour
     poses.forEach((f) => f.classList.toggle("on", f.dataset.prop === job.dataset.prop));
   };
   jobs.forEach((job) => {
@@ -43,18 +45,15 @@ export default function startMotion() {
   document.documentElement.classList.add("motion");
   const hero = $(".hero");
   const solo = $(".many");
-  const title = $("h1");
+  const title = $(".intro");
   const boards = $$(".board");
-  const steps = $$(".steps").map((el) => ({ section: el.parentElement, blocks: [...el.children], was: "" }));
+  const piles = $$(".pile");
   const contact = $(".contact");
   const links = $$(".bar nav a[href^='#']").map((el) => ({ el, section: $(el.getAttribute("href")) }));
 
   // Positions are measured once per layout, never while scrolling.
   let at = {};
-  const gapWidth = () => { // distance between neighbours in the resting line
-    const probe = parseFloat(getComputedStyle(hero).getPropertyValue("--gap"));
-    return (probe * innerWidth) / 100;
-  };
+  const gapWidth = () => parseFloat(getComputedStyle(hero).getPropertyValue("--gap")) || innerWidth * 0.174; // distance between neighbours in the resting line
   const measure = () => {
     const top = (el) => el.getBoundingClientRect().top + scrollY;
     // Start the lone figure at exactly the size and spot where they all merge.
@@ -76,7 +75,6 @@ export default function startMotion() {
       // Radians of leg swing per figure spacing, so the feet do not slide.
       stride: ((gapWidth() / members[0].offsetHeight) * 560 / 240) * Math.PI * 2,
       vh: innerHeight, hero: track(hero), end: top(hero) + hero.offsetHeight, work: track(work), contact: top(contact),
-      steps: steps.map(({ section }) => top(section)),
       jobs: jobs.map(top),
       links: links.map(({ section }) => [top(section), top(section) + section.offsetHeight]),
     };
@@ -85,8 +83,8 @@ export default function startMotion() {
   // Scrolling says where to go; they walk there at a human pace, legs in step with the ground covered.
   const walkers = members.map((el) => ({
     el, reach: 0, dir: 1, heading: 0, m: -1, stride: 0, amount: 0,
-    figure: el.querySelector(".figure"),
-    // The right leg is drawn first and mirrored, so its angles run the other way.
+    figure: el.querySelector(".walker"),
+    // The right leg comes first and is mirrored, so its angles run the other way.
     legs: [...el.querySelectorAll(".hip")].map((hip, n) => ({ hip, knee: hip.querySelector(".knee"), ankle: hip.querySelector(".ankle"), flip: n ? 1 : -1 })),
   }));
   const PACE = 2; // fastest walk, in figure spacings per second
@@ -117,10 +115,10 @@ export default function startMotion() {
       const face = heading * flip;
       const swing = -face * 17 * Math.sin(t) * a;
       const bend = face * 34 * Math.max(0, Math.cos(t)) * a;
-      hip.setAttribute("transform", `rotate(${swing.toFixed(2)} 99 318)`);
-      knee.setAttribute("transform", `rotate(${bend.toFixed(2)} 97 414)`);
+      hip.style.transform = a ? `rotate(${swing.toFixed(2)}deg)` : "";
+      knee.style.transform = a ? `rotate(${bend.toFixed(2)}deg)` : "";
       const turn = 1 - a * (1 + face); // toes point the way he walks
-      ankle.setAttribute("transform", `rotate(${(-(swing + bend) * 0.75).toFixed(2)} 97 524) translate(97 0) scale(${turn.toFixed(3)} 1) translate(-97 0)`);
+      ankle.style.transform = a ? `rotate(${(-(swing + bend) * 0.75).toFixed(2)}deg) scaleX(${turn.toFixed(3)})` : "";
     });
     const dip = Math.abs(Math.sin(w.stride)) * 1.7 * a;
     w.figure.style.transform = a ? `translateY(${dip.toFixed(2)}%) rotate(${(heading * 2.2 * a).toFixed(2)}deg)` : "";
@@ -153,7 +151,10 @@ export default function startMotion() {
     const one = arrived && goal >= 0.52;
     const open = one && goal >= 0.58;
     const count = String(one ? 1 : Math.max(1, members.length - here));
-    if (staff.textContent !== count) staff.textContent = count;
+    if (staff.textContent !== count) {
+      staff.textContent = count;
+      staff.animate([{ transform: "translateY(55%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 320, easing: "cubic-bezier(.16, 1, .3, 1)" });
+    }
     hero.classList.toggle("one", one);
     if (open && !hero.classList.contains("open")) rest = goal > FIRST + NEXT ? 240 : 420; // let him step forward first
     hero.classList.toggle("open", open);
@@ -170,9 +171,11 @@ export default function startMotion() {
   const drawWork = (p) => {
     const w = p * stops;
     const active = Math.min(projects.length - 1, Math.floor(w + 0.45));
+    const landed = projects.map((_, i) => (i ? ease(part(w, i - 0.75, i - 0.15)) : 1));
     projects.forEach((el, i) => {
       el.classList.toggle("on", i === active);
-      boards[i].style.setProperty("--in", i === 0 ? 1 : ease(part(w, i - 0.75, i - 0.15)).toFixed(4));
+      boards[i].style.setProperty("--in", landed[i].toFixed(4));
+      piles[i].style.setProperty("--next", (landed[i + 1] ?? 0).toFixed(4));
     });
     dots.forEach((d, i) => (i === active ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
   };
@@ -221,10 +224,6 @@ export default function startMotion() {
     // Off screen there is nobody watching, so skip the walk.
     if (walk(dt, y > at.hero.top + at.hero.length + at.vh)) busy = true;
     if (hold(dt, now, y)) busy = true;
-    steps.forEach((step, i) => {
-      const s = part(y + at.vh - at.steps[i], 0, at.vh * 0.9).toFixed(3);
-      if (step.was !== s) { step.was = s; step.blocks.forEach((b) => b.style.setProperty("--s", s)); }
-    });
     // The line passing the middle is the one he works on, unless a mouse is choosing.
     if (y !== lastY && y + at.vh > at.jobs[0] && y < at.contact && !list.matches(":hover")) {
       const line = y + at.vh * 0.58;
@@ -245,11 +244,17 @@ export default function startMotion() {
 
   dots.forEach((dot, i) => on(dot, "click", () => letThrough() || scrollTo({ top: at.work.top + (at.work.length * Math.min(stops, i)) / stops + 1, behavior: "smooth" })));
 
-  links.forEach(({ el }) => on(el, "click", letThrough));
+  $$("a[href^='#']:not([href='#top'])").forEach((el) => on(el, "click", letThrough));
   on($(".rest"), "focusin", (e) => { if (held) { letThrough(); e.target.scrollIntoView({ block: "center" }); } }); // Tab key
   on(window, "wheel", () => { pushed = performance.now(); free = false; }, { passive: true });
   on(window, "touchstart", () => { free = false; }, { passive: true });
   on(window, "touchmove", () => { pushed = performance.now(); }, { passive: true });
+
+  // Later sections rise into place the first time they are seen.
+  const seen = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting) { target.classList.add("seen"); seen.unobserve(target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  $$(".rise").forEach((el) => seen.observe(el));
 
   measure();
   // Arriving on a link such as /#work goes there directly.
@@ -272,6 +277,7 @@ export default function startMotion() {
   return () => {
     cancelAnimationFrame(frame);
     watcher.disconnect();
+    seen.disconnect();
     root.classList.remove("motion", "held");
     undo.forEach((f) => f());
   };

@@ -15,25 +15,29 @@ const grips = {
   card: [[52, 112], [188, 112], 94],
 };
 
-// Hip, knee and ankle are separate groups so startMotion.js can make him walk.
-function Leg() {
-  return (
-    <g className="hip">
-      <g className="knee">
-        <g className="ankle">
-          <path d="M85 486 H107 V522 H85Z" fill={SKIN.shade} />
-          <path d="M83 512 C92 517 101 517 109 511 C113 520 116 529 116 538 H52 C51 527 62 524 71 521 C77 519 80 516 83 512Z" fill="#fff" />
-          <path d="M72 521 C80 524 85 529 87 536 M80 517 C89 520 94 526 96 534" fill="none" stroke={TROUSERS.base} strokeWidth="3" strokeLinecap="round" />
-          <path d="M50 535 C57 531 62 539 70 535 C78 531 84 539 92 535 C100 531 108 536 117 531 C121 541 118 552 107 552 H60 C49 552 46 542 50 535Z" fill={JACKET.line} />
-        </g>
-        <path d="M72 414 C69 446 64 472 60 498 C78 506 100 506 116 500 C118 470 120 444 121 414 C118 386 74 386 72 414Z" fill={TROUSERS.base} />
-        <path d="M116 500 C117 478 118.5 456 119.5 436 C113 456 106 478 104 503 C108 502.5 112 501.5 116 500Z" fill={TROUSERS.dark} />
-      </g>
-      <path d="M72 300 C71 345 72 385 72 414 C74 440 118 440 121 414 C122 392 122 372 122 350 V300Z" fill={TROUSERS.base} />
-      <path d="M80 330 C80 352 84 368 92 380" fill="none" stroke={TROUSERS.dark} strokeWidth="3" strokeLinecap="round" />
-    </g>
-  );
-}
+// The leg in three pieces, so it can bend at the hip, knee and ankle.
+const foot = (
+  <g>
+    <path d="M85 486 H107 V522 H85Z" fill={SKIN.shade} />
+    <path d="M83 512 C92 517 101 517 109 511 C113 520 116 529 116 538 H52 C51 527 62 524 71 521 C77 519 80 516 83 512Z" fill="#fff" stroke={JACKET.line} strokeWidth="2" />
+    <path d="M72 521 C80 524 85 529 87 536 M80 517 C89 520 94 526 96 534" fill="none" stroke={TROUSERS.base} strokeWidth="3" strokeLinecap="round" />
+    <path d="M50 535 C57 531 62 539 70 535 C78 531 84 539 92 535 C100 531 108 536 117 531 C121 541 118 552 107 552 H60 C49 552 46 542 50 535Z" fill={JACKET.cuff} />
+  </g>
+);
+const shin = (
+  <g>
+    <path d="M72 414 C69 446 64 472 60 498 C78 506 100 506 116 500 C118 470 120 444 121 414 C118 386 74 386 72 414Z" fill={TROUSERS.base} />
+    <path d="M116 500 C117 478 118.5 456 119.5 436 C113 456 106 478 104 503 C108 502.5 112 501.5 116 500Z" fill={TROUSERS.dark} />
+  </g>
+);
+const thigh = (
+  <g>
+    <path d="M72 300 C71 345 72 385 72 414 C74 440 118 440 121 414 C122 392 122 372 122 350 V300Z" fill={TROUSERS.base} />
+    <path d="M80 330 C80 352 84 368 92 380" fill="none" stroke={TROUSERS.dark} strokeWidth="3" strokeLinecap="round" />
+  </g>
+);
+const gusset = <path d="M104 320 H136 L122 430 Q120 436 118 430Z" fill={TROUSERS.fold} />;
+const Leg = () => <g>{foot}{shin}{thigh}</g>;
 
 // The face always stays hidden behind whatever is being held. Pointing at him makes him peek a little.
 function Head() {
@@ -50,12 +54,11 @@ function Head() {
   );
 }
 
+const Legs = () => <g>{gusset}<g transform="translate(240 0) scale(-1 1)"><Leg /></g><Leg /></g>;
+
 function Body() {
   return (
     <g>
-      <path d="M104 320 H136 L122 430 Q120 436 118 430Z" fill={TROUSERS.fold} />
-      <g transform="translate(240 0) scale(-1 1)"><Leg /></g>
-      <Leg />
       <path d="M72 300 H168 V338 C152 350 134 350 120 344 C106 350 88 350 72 338Z" fill={TROUSERS.base} />
       <path d="M121 344 C124 366 124 390 121 412 C117 392 116 366 118 344Z M143 313 H157 L163 352 C158 336 151 323 143 313Z" fill={TROUSERS.fold} />
       <Head />
@@ -97,17 +100,18 @@ const flip = ([x, y]) => [240 - x, y];
 function Card({ name, role }) {
   return (
     <g>
-      <rect x="-72" y="-39" width="144" height="82" rx="4" fill="#d8c6ea" /><rect x="-72" y="-41" width="144" height="80" rx="4" fill="#fff" />
-      <text className="card-name" textAnchor="middle" y={role ? 5 : 12} textLength={name.length > 5 ? 88 : undefined} lengthAdjust="spacingAndGlyphs">{name}</text>
+      <rect x="-72" y="-41" width="144" height="82" rx="10" fill="#fff" stroke={JACKET.line} strokeWidth="3.2" />
+      <text className="card-name" textAnchor="middle" y={role ? 5 : 12} textLength={name.length > 7 ? 94 : undefined} lengthAdjust="spacingAndGlyphs">{name}</text>
       {role && <text className="card-role" textAnchor="middle" y="24">{role}</text>}
     </g>
   );
 }
 
-function Person({ prop, name, role }) {
+function Person({ prop, name, role, legs = true }) {
   const [left, right, y] = grips[prop];
   return (
     <g>
+      {legs && <Legs />}
       <Body />
       <BentArm to={left} />
       <g transform={mirror}><BentArm to={flip(right)} /></g>
@@ -118,7 +122,7 @@ function Person({ prop, name, role }) {
   );
 }
 
-const Shadow = () => <path d="M34 549 a46 7 0 1 0 92 0 a46 7 0 1 0 -92 0 M114 549 a46 7 0 1 0 92 0 a46 7 0 1 0 -92 0" fill="#e58a84" />;
+const Shadow = () => <path d="M34 549 a46 7 0 1 0 92 0 a46 7 0 1 0 -92 0 M114 549 a46 7 0 1 0 92 0 a46 7 0 1 0 -92 0" fill="#e9e5de" />;
 
 export function Figure({ prop, name, role, crop = false }) {
   return (
@@ -126,6 +130,26 @@ export function Figure({ prop, name, role, crop = false }) {
       {!crop && <Shadow />}
       <Person prop={prop} name={name} role={role} />
     </svg>
+  );
+}
+
+// The same figure for the walk. Each moving part is its own layer, so a step moves pictures and never redraws them.
+const Layer = ({ children }) => <svg viewBox="0 0 240 560" aria-hidden="true">{children}</svg>;
+const WalkingLeg = ({ flip }) => (
+  <span className={flip ? "leg flip" : "leg"}>
+    <span className="hip">
+      <span className="knee"><span className="ankle"><Layer>{foot}</Layer></span><Layer>{shin}</Layer></span>
+      <Layer>{thigh}</Layer>
+    </span>
+  </span>
+);
+export function Walker({ prop }) {
+  return (
+    <span className="figure walker">
+      <Layer><Shadow />{gusset}</Layer>
+      <WalkingLeg flip /><WalkingLeg />
+      <span className="torso"><Layer><Person prop={prop} legs={false} /></Layer></span>
+    </span>
   );
 }
 
@@ -166,16 +190,35 @@ function ExtraArm({ prop, order }) {
   );
 }
 
+// Little shapes that pop out from behind him when the last arm lands. [x%, y%, size%, shape, colour, lean]
+const shapes = {
+  dot: <circle r="40" />,
+  ring: <circle r="31" fill="none" stroke="currentColor" strokeWidth="18" />,
+  star: <path d="M0 -46 L12 -14 46 -12 19 9 28 43 0 24 -28 43 -19 9 -46 -12 -12 -14Z" strokeWidth="6" stroke="currentColor" strokeLinejoin="round" />,
+  heart: <path d="M0 40 C-62 0 -42 -44 -14 -36 Q-3 -32 0 -18 Q3 -32 14 -36 C42 -44 62 0 0 40Z" />,
+  braces: <path d="M-14 -36 q-16 0 -16 14 v10 q0 12 -12 12 q12 0 12 12 v10 q0 14 16 14 M14 -36 q16 0 16 14 v10 q0 12 12 12 q-12 0 -12 12 v10 q0 14 -16 14" fill="none" stroke="currentColor" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />,
+  tag: <path d="M-20 -26 L-42 0 L-20 26 M20 -26 L42 0 L20 26 M8 -34 L-8 34" fill="none" stroke="currentColor" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />,
+};
+const burst = [
+  [35, 3, 5, "heart", "#ff4bb2", -14], [62.5, 2, 4, "dot", "#3784f4", 0], [6, 9, 6, "braces", "#3784f4", -10], [94, 11, 5.5, "star", "#ffc021", 12],
+  [83, 21, 3.4, "ring", "#00c94d", 0], [3, 55, 4.4, "star", "#00c94d", -8], [97, 53, 6, "tag", "#ff4bb2", 8], [24, 64, 3.6, "dot", "#ffc021", 0],
+  [76, 63, 4.4, "heart", "#ff5a45", 12], [14, 74, 3.6, "ring", "#ff4bb2", 0], [87, 76, 3.8, "dot", "#008dff", 0],
+];
+const Burst = () => burst.map(([x, y, size, shape, color, lean], i) => (
+  <svg className="bit" viewBox="-50 -50 100 100" aria-hidden="true" key={i} style={{ left: `${x}%`, top: `${y}%`, width: `${size}%`, color, "--x": `${50 - x}em`, "--y": `${((45 - y) * 0.707).toFixed(1)}em`, "--lean": `${lean}deg`, "--i": i }} fill="currentColor">{shapes[shape]}</svg>
+));
+
 export function ManyArms({ team, name, role }) {
   const order = ["fan", "lens", "robot", "orb", "laptop"];
   return (
-    <div className="many" role="img" aria-label={`Illustration of ${name} in a cream jacket and wide lilac trousers, face hidden behind a name board, with extra arms holding objects for ${team.map((t) => t.title.toLowerCase()).join(", ")}`}>
+    <div className="many" role="img" aria-label={`Illustration of ${name} in a cream jacket and wide blue trousers, face hidden behind a name board, with extra arms holding objects for ${team.map((t) => t.title.toLowerCase()).join(", ")}`}>
+      <Burst />
       {Object.keys(arms).map((p) => <ExtraArm key={p} prop={p} order={order.indexOf(p)} />)}
       <svg viewBox="-460 -90 920 650" aria-hidden="true">
         <g transform="translate(-120 0)"><Shadow /><Person prop="card" name={name} role={role} /></g>
-        <g className="labels">
-          {team.map(({ title, prop }) => <text key={title} data-prop={prop} x={arms[prop][4][0]} y={arms[prop][4][1]} textAnchor={arms[prop][0] < 0 ? "end" : "start"}>{title}</text>)}
-        </g>
+      </svg>
+      <svg className="labels" viewBox="-460 -90 920 650" aria-hidden="true">
+        {team.map(({ title, prop }) => <text key={title} data-prop={prop} x={arms[prop][4][0]} y={arms[prop][4][1]} textAnchor={arms[prop][0] < 0 ? "end" : "start"}>{title}</text>)}
       </svg>
     </div>
   );

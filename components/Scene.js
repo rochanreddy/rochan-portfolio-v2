@@ -1,5 +1,4 @@
-// The hero is plain, with two small code windows and a few tags.
-// Two little windows. One writes some code, the other keeps shipping it.
+// Two little windows either side of the headline. One writes some code, the other keeps shipping it.
 const Editor = () => (
   <div className="screen-box" data-side="left">
     <p><b>const</b> team = [</p>
@@ -12,8 +11,8 @@ const Terminal = () => (
   <div className="screen-box" data-side="right">
     <p><u>$</u> git push</p>
     <p className="bar-line"><span /></p>
-    <p className="done"><i>✓</i> build passed</p>
-    <p className="done"><i>✓</i> live<span className="caret" /></p>
+    <p className="done"><em>✓</em> build passed</p>
+    <p className="done"><em>✓</em> live<span className="caret" /></p>
   </div>
 );
 

@@ -1,9 +1,9 @@
 // Each hand is drawn once, for one side, and mirrored where it is used.
 // Change the skin tone here and it updates everywhere.
 export const SKIN = { base: "#b5714a", shade: "#99593a", palm: "#c98a64", line: "#8f5032" };
-// The outfit. Cream jacket with teal contour lines, wide lilac trousers.
-export const JACKET = { base: "#fdf3dc", fold: "#f0e0bd", line: "#0f6b66", cuff: "#0f6b66" };
-export const TROUSERS = { base: "#b49ae6", dark: "#9b80d3", fold: "#17181c" };
+// The outfit. Cream jacket with ink contour lines and pink cuffs, wide blue trousers.
+export const JACKET = { base: "#fffaf0", fold: "#efe8da", line: "#171717", cuff: "#ff4bb2" };
+export const TROUSERS = { base: "#3784f4", dark: "#1f68d6", fold: "#171717" };
 const seam = { fill: "none", stroke: SKIN.line, strokeWidth: 1.4, strokeLinecap: "round", strokeLinejoin: "round" };
 
 function Finger({ d, width, fill = SKIN.base }) {

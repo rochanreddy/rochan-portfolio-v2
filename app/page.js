@@ -1,14 +1,14 @@
-import { Figure, HoldingHand, ManyArms, ReachingArm } from "../components/Figure";
+import { Figure, HoldingHand, ManyArms, ReachingArm, Walker } from "../components/Figure";
 import Scene, { Tags } from "../components/Scene";
 import Screen from "../components/Screens";
 import ScrollMotion from "../components/ScrollMotion";
 import { content } from "./content";
 
-// The skyline edge between sections.
-const Steps = () => <div className="steps" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <i key={i} />)}</div>;
+// The rounded top of each section.
+const Lip = () => <div className="lip" aria-hidden="true" />;
 
 export default function Home() {
-  const { name, role, email, team, projects, recordTitle, jobs } = content;
+  const { name, role, email, intro, team, projects, recordTitle, jobs } = content;
   const mailto = `mailto:${email}`;
   return (
     <>
@@ -23,10 +23,14 @@ export default function Home() {
             <Scene />
             <div className="lineup">
               <Tags />
-              <h1><span>Meet</span> <span>the team.</span></h1>
+              <div className="intro">
+                <h1><span>Meet</span> <span>the team.</span></h1>
+                <p>{intro}</p>
+                <div className="pills"><a className="button" href="#work">See the work</a><a className="button second" href={mailto}>Say hello</a></div>
+              </div>
               {team.map((t, i) => (
                 <button type="button" className="member" aria-expanded="false" aria-label={t.title} key={t.title} style={{ "--x": i - 2, "--col": (i - 2) / 2, "--row": i % 2, "--z": [1, 2, 5, 4, 3][i], "--zm": i % 2 ? 1 : 2 }}>
-                  <Figure prop={t.prop} />
+                  <Walker prop={t.prop} />
                   <span className="badge">{t.title}</span>
                 </button>
               ))}
@@ -35,7 +39,7 @@ export default function Home() {
               <h2><span>It’s one</span> <span>guy.</span></h2>
               <ManyArms team={team} name={name} role={role} />
               <p className="trades">{team.map(({ title }, i) => <span key={title} data-prop={team[i].prop}>{i && title !== title.toUpperCase() ? title.toLowerCase() : title}{i < team.length - 1 ? "," : "."} </span>)}</p>
-              <a className="button lilac" href={mailto}>Hire the team</a>
+              <a className="button" href={mailto}>Hire the team</a>
             </div>
           </div>
         </section>
@@ -43,7 +47,7 @@ export default function Home() {
         {/* Everything after the reveal. It stays shut until the reveal has played, so a hard flick cannot skip it. */}
         <div className="rest">
         <section className="work" id="work">
-          <Steps />
+          <Lip />
           <div className="work-track" style={{ "--n": projects.length }}>
             <div className="work-stage">
               {projects.map((p, i) => (
@@ -55,7 +59,7 @@ export default function Home() {
                     <ul>{p.built.map(([what, tool]) => <li key={what}><span>{what}</span><b>{tool}</b></li>)}</ul>
                     <a className="button" href={p.url}>{p.url.replace("https://", "")}</a>
                   </div>
-                  <div className="board"><Screen name={p.screen} title={p.title} /></div>
+                  <div className="board-at"><div className="pile"><div className="board"><Screen name={p.screen} title={p.title} /></div></div></div>
                 </article>
               ))}
               <div className="hands"><HoldingHand side="left" /><HoldingHand side="right" /></div>
@@ -65,13 +69,13 @@ export default function Home() {
         </section>
 
         <section className="org">
-          <Steps />
-          <h2>Everyone reports to {name}.</h2>
-          <div className="boss"><Figure prop="card" name={name} crop /></div>
+          <Lip />
+          <h2 className="rise">Everyone reports to {name}.</h2>
+          <div className="boss rise"><Figure prop="card" name={name} crop /></div>
           <ul className="chart">
-            {team.map((t) => (
-              <li key={t.title}>
-                <button type="button" className="portrait" aria-expanded="false" aria-label={`${t.title}: ${t.skills.join(", ")}`}>
+            {team.map((t, i) => (
+              <li className="rise" style={{ "--i": i }} key={t.title}>
+                <button type="button" className="portrait" data-prop={t.prop} aria-expanded="false" aria-label={`${t.title}: ${t.skills.join(", ")}`}>
                   <Figure prop={t.prop} crop />
                   <span className="skills">{t.skills.map((s) => <span key={s}>{s}</span>)}</span>
                 </button>
@@ -82,9 +86,9 @@ export default function Home() {
         </section>
 
         <section className="record" id="record">
-          <Steps />
-          <h2>{recordTitle}</h2>
-          <div className="record-figure">
+          <Lip />
+          <h2 className="rise">{recordTitle}</h2>
+          <div className="record-figure" data-prop={jobs[0].work[0].prop}>
             {team.map((t) => <div className={t.prop === jobs[0].work[0].prop ? "pose on" : "pose"} data-prop={t.prop} key={t.prop}><Figure prop={t.prop} /></div>)}
           </div>
           <div className="jobs">
@@ -99,10 +103,10 @@ export default function Home() {
         </section>
 
         <section className="contact" id="contact">
-          <Steps />
+          <Lip />
           <div className="reachers">{[0, 1, 2, 3, 4].map((i) => <div key={i}><ReachingArm /></div>)}</div>
           <h2>Hire one.<br />Get five.</h2>
-          <a className="button lilac" href={mailto}>{email}</a>
+          <a className="button" href={mailto}>{email}</a>
         </section>
         </div>
       </main>

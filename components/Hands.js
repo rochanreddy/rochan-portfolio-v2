@@ -2,7 +2,7 @@
 // Change the skin tone here and it updates everywhere.
 export const SKIN = { base: "#b5714a", shade: "#99593a", palm: "#c98a64", line: "#8f5032" };
 // The outfit. Cream jacket with ink contour lines and pink cuffs, wide blue trousers.
-export const JACKET = { base: "#fffaf0", fold: "#efe8da", line: "#171717", cuff: "#ff4bb2" };
+export const JACKET = { base: "#fffaf0", fold: "#efe8da", line: "#171717", cuff: "#ffc021" };
 export const TROUSERS = { base: "#3784f4", dark: "#1f68d6", fold: "#171717" };
 const seam = { fill: "none", stroke: SKIN.line, strokeWidth: 1.4, strokeLinecap: "round", strokeLinejoin: "round" };
 
